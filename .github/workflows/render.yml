@@ -1,0 +1,82 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "Path to the Givemotion HTML composition"
+        required: true
+        default: "video/video.html"
+        type: string
+      quality:
+        description: "Render quality"
+        required: true
+        default: "standard"
+        type: choice
+        options: [draft, standard, high]
+      fps:
+        description: "Output frame rate"
+        required: true
+        default: "30"
+        type: choice
+        options: ["24", "25", "30", "60"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: givemotion-render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render MP4
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+          ffmpeg -version | head -n 1
+      - name: Install Givemotion
+        run: |
+          npm install --no-save givemotion@0.1.9
+          npx givemotion install
+          npx givemotion doctor
+      - name: Validate composition
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: |
+          test -f "$COMPOSITION" || { echo "::error::Composition not found: $COMPOSITION"; exit 1; }
+          npx givemotion check "$COMPOSITION"
+      - name: Create frame review snapshot
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+        run: npx givemotion snapshot "$COMPOSITION"
+      - name: Render MP4
+        env:
+          COMPOSITION: ${{ inputs.composition }}
+          QUALITY: ${{ inputs.quality }}
+          FPS: ${{ inputs.fps }}
+        run: |
+          mkdir -p out
+          npx givemotion render "$COMPOSITION" -o out/video.mp4 --quality "$QUALITY" --fps "$FPS" --progress json
+          test -s out/video.mp4
+      - name: Upload MP4 and review files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: givemotion-mp4
+          path: |
+            out/video.mp4
+            snapshots/**
+            review/**
+          if-no-files-found: warn
+          retention-days: 3

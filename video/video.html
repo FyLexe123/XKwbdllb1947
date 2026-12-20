@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-width="1920" data-height="1080" data-fps="30" data-duration="8" data-background="#070b16">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Givemotion Studio — Smoke Test</title>
+  <style>
+    :root { color-scheme: dark; --ink: #f4f7ff; --muted: #91a4c8; --cyan: #65e5ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 50% 48%, #14294b 0%, #091225 48%, #050812 100%); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+    .scene { position: absolute; inset: 0; display: grid; place-items: center; }
+    .grid { position: absolute; inset: -20%; background-image: linear-gradient(#7db9ff12 1px, transparent 1px), linear-gradient(90deg, #7db9ff12 1px, transparent 1px); background-size: 72px 72px; transform: perspective(800px) rotateX(62deg) scale(1.5); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); opacity: .45; }
+    .orb { position: absolute; width: 460px; height: 460px; border-radius: 50%; border: 1px solid #65e5ff66; box-shadow: 0 0 70px #42cfff22, inset 0 0 70px #42cfff14; }
+    .orb::before, .orb::after { content: ""; position: absolute; inset: 38px; border-radius: 50%; border: 1px solid #65e5ff44; }
+    .orb::after { inset: 90px; border-style: dashed; opacity: .55; }
+    .core { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 18px 8px #65e5ff88, 0 0 70px 24px #65e5ff44; }
+    .eyebrow { position: absolute; top: 260px; color: var(--cyan); letter-spacing: .42em; font: 600 22px/1 monospace; }
+    h1 { position: absolute; top: 355px; margin: 0; font-size: 112px; line-height: 1; letter-spacing: -.055em; font-weight: 700; }
+    .sub { position: absolute; top: 505px; color: var(--muted); font: 24px/1.5 monospace; letter-spacing: .12em; }
+    .footer { position: absolute; bottom: 112px; color: #d6e4ff99; font: 18px/1 monospace; letter-spacing: .2em; }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="grid"></div><div class="orb" id="orb"></div><div class="core" id="core"></div>
+    <div class="eyebrow" id="eyebrow">SIGNAL / 001</div>
+    <h1 id="title" data-split="chars">GIVEMOTION</h1>
+    <div class="sub" id="subtitle">RENDER PIPELINE ONLINE</div>
+    <div class="footer" id="footer">GITHUB ACTIONS · MP4 OUTPUT</div>
+  </main>
+  <script>
+    gm.timeline()
+      .from('.grid', { opacity: 0, scale: 1.8, duration: 1.8, ease: 'sine.out' }, 0)
+      .from('#orb', { scale: .35, opacity: 0, rotate: -35, duration: 1.5, ease: 'expo.out' }, .1)
+      .to('#orb', { scale: 1.08, duration: 3.2, ease: 'sine.inOut' }, 1.5)
+      .from('#core', { scale: 0, opacity: 0, duration: .8, ease: 'back.out(1.8)' }, .65)
+      .to('#core', { scale: 1.8, opacity: .65, duration: 1.2, ease: 'sine.inOut', repeat: 2, yoyo: true }, 1.2)
+      .from('#eyebrow', { y: 22, opacity: 0, duration: .7, ease: 'expo.out' }, .65)
+      .from('#title .gm-char', { y: 100, opacity: 0, filter: 'blur(12px)', duration: .8, stagger: .055, ease: 'expo.out' }, 1)
+      .from('#subtitle', { y: 18, opacity: 0, duration: .7, ease: 'sine.out' }, 2.15)
+      .from('#footer', { opacity: 0, duration: .8 }, 3.2)
+      .to('#orb', { rotate: 18, duration: 4, ease: 'sine.inOut' }, 2.5);
+  </script>
+</body>
+</html>

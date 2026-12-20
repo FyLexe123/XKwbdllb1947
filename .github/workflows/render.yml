@@ -34,10 +34,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download source archive
+        env:
+          REPOSITORY: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          ARCHIVE="$RUNNER_TEMP/source.tar.gz"
+          curl --fail --location --retry 3 \
+            "https://api.github.com/repos/$REPOSITORY/tarball/$REF_NAME" \
+            --output "$ARCHIVE"
+          tar -xzf "$ARCHIVE" --strip-components=1 -C "$GITHUB_WORKSPACE"
+          test -f "$GITHUB_WORKSPACE/video/video.html"
+          echo "Source archive extracted successfully."
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:

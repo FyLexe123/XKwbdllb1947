@@ -1,343 +1,499 @@
 <!doctype html>
-<html lang="en" data-width="1920" data-height="1080" data-fps="30" data-duration="10" data-background="#020306">
+<!--
+ART DIRECTION — DIEMON TV / THE SIGNAL AWAKENS
+Look: premium broadcast ident, near-black obsidian, cold chrome, electric blue and restrained cyan.
+Type: Space Grotesk display, Inter support, wide tracking that tightens into a confident wordmark.
+Motion: frame-zero light travel, slow camera push, parallax atmosphere, one decisive synchronized impact, clean optical sweeps, long final hold.
+SHOT LIST
+00.00–02.40  A blue signal cuts through darkness; dust and orbital rings wake up around a distant core.
+02.40–04.10  Camera closes in; the DIEMON D/play insignia assembles and lands with a radial shockwave.
+04.10–06.30  DIEMON TV rises out of the impact haze; tracking locks and the blue TV accent ignites.
+06.30–09.20  A single anamorphic sweep travels over the emblem and wordmark; the broadcast frame resolves.
+09.20–12.00  “YAYIN BAŞLIYOR” and signal-ready status settle into a calm, living end hold.
+-->
+<html lang="tr" data-width="1920" data-height="1080" data-fps="30" data-duration="12" data-background="#020307">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DIEMON TV — Cinematic Boot</title>
+  <title>DIEMON TV — The Signal Awakens</title>
   <style>
     :root {
       color-scheme: dark;
-      --white: #f4f7ff;
-      --blue: #4c8dff;
-      --blue-bright: #83b5ff;
-      --muted: #7e8ca8;
+      --ink: #f4f7ff;
+      --silver: #c9d5e7;
+      --muted: #8392aa;
+      --blue: #347cff;
+      --blue-hot: #80b5ff;
+      --blue-deep: #0c2c65;
     }
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #020306;
-      color: var(--white);
+      width: 100%; height: 100%; margin: 0; overflow: hidden;
+      background: #020307; color: var(--ink);
       font-family: Inter, "Helvetica Neue", Arial, sans-serif;
     }
     .scene {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      isolation: isolate;
+      position: absolute; inset: 0; overflow: hidden; isolation: isolate;
       background:
-        radial-gradient(ellipse at 50% 44%, #101b30 0%, #070b13 35%, #020306 76%),
-        #020306;
+        radial-gradient(ellipse 55% 62% at 50% 48%, #0d1930 0%, #060b15 48%, #020307 100%);
     }
-    .vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 10;
-      pointer-events: none;
-      background: radial-gradient(ellipse at center, transparent 25%, #000 100%);
-      opacity: .8;
-    }
+    .world { position: absolute; inset: 0; transform-origin: 50% 48%; }
     .nebula {
-      position: absolute;
-      width: 1100px;
-      height: 680px;
-      left: 50%;
-      top: 42%;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(ellipse, #1e4d9630 0%, #1235681a 36%, transparent 72%);
-      filter: blur(28px);
-      opacity: .9;
+      position: absolute; width: 1450px; height: 1050px; border-radius: 50%;
+      background: radial-gradient(ellipse, #1c4a8b40 0%, #12356824 38%, transparent 72%);
+      pointer-events: none;
     }
-    .stars {
-      position: absolute;
-      inset: 0;
-      opacity: .32;
+    #nebula-a { left: -360px; top: -520px; }
+    #nebula-b {
+      right: -520px; bottom: -600px;
+      background: radial-gradient(ellipse, #1769b52b 0%, #0c27551c 44%, transparent 72%);
+    }
+    #nebula-core {
+      width: 900px; height: 700px; left: 510px; top: 120px;
+      background: radial-gradient(ellipse, #3679e51f 0%, #163c7910 42%, transparent 72%);
+    }
+    .starfield {
+      position: absolute; inset: 0; opacity: .48;
       background-image:
-        radial-gradient(circle, #dceaff 0 1px, transparent 1.7px),
-        radial-gradient(circle, #75aaff 0 .8px, transparent 1.5px),
+        radial-gradient(circle, #eaf3ff 0 1px, transparent 1.7px),
+        radial-gradient(circle, #7eb4ff 0 .8px, transparent 1.6px),
         radial-gradient(circle, #ffffff 0 .7px, transparent 1.4px);
-      background-size: 173px 173px, 257px 257px, 113px 113px;
-      background-position: 11px 23px, 83px 51px, 47px 91px;
-      mask-image: radial-gradient(ellipse at center, #000 5%, transparent 78%);
+      background-size: 167px 167px, 263px 263px, 103px 103px;
+      background-position: 17px 29px, 71px 93px, 43px 17px;
+      mask-image: radial-gradient(ellipse at center, #000 8%, transparent 82%);
     }
-    .grid {
-      position: absolute;
-      left: -15%;
-      right: -15%;
-      bottom: -390px;
-      height: 760px;
+    .far-dust {
+      position: absolute; inset: 0; pointer-events: none; opacity: .42;
+      background:
+        radial-gradient(circle at 18% 36%, #b9d8ff 0 2px, transparent 3px),
+        radial-gradient(circle at 77% 23%, #8cbaff 0 1.5px, transparent 3px),
+        radial-gradient(circle at 69% 71%, #e4efff 0 1.5px, transparent 3px),
+        radial-gradient(circle at 29% 78%, #83b7ff 0 1px, transparent 2.5px),
+        radial-gradient(circle at 87% 56%, #c6e1ff 0 1px, transparent 2.5px),
+        radial-gradient(circle at 9% 64%, #8db9f0 0 1px, transparent 2.5px);
+      filter: blur(.2px);
+    }
+    .floor-grid {
+      position: absolute; left: -15%; right: -15%; bottom: -510px; height: 900px;
       background-image:
-        linear-gradient(#6fa9ff12 1px, transparent 1px),
-        linear-gradient(90deg, #6fa9ff12 1px, transparent 1px);
-      background-size: 80px 80px;
-      transform: perspective(760px) rotateX(69deg);
+        linear-gradient(#76aaff11 1px, transparent 1px),
+        linear-gradient(90deg, #76aaff11 1px, transparent 1px);
+      background-size: 92px 92px;
+      transform: perspective(780px) rotateX(72deg);
       transform-origin: center top;
-      mask-image: linear-gradient(transparent 0%, #000 28%, #000 75%, transparent 100%);
-      opacity: .42;
+      mask-image: linear-gradient(transparent 0%, #000 30%, #000 72%, transparent 100%);
+      opacity: .36;
     }
     .horizon {
-      position: absolute;
-      left: 15%;
-      right: 15%;
-      top: 62%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #4c8dff55 25%, #b5d3ff 50%, #4c8dff55 75%, transparent);
-      box-shadow: 0 0 24px 4px #367fff30;
-      opacity: .5;
+      position: absolute; left: 8%; right: 8%; top: 72%;
+      height: 1px; opacity: .32;
+      background: linear-gradient(90deg, transparent, #3c86ff 24%, #b8d9ff 50%, #3c86ff 76%, transparent);
+      box-shadow: 0 0 25px 4px #347cff28;
     }
-    .ring-system {
-      position: absolute;
-      width: 590px;
-      height: 590px;
-      left: 50%;
-      top: 39%;
+    .portal {
+      position: absolute; left: 50%; top: 42%;
+      width: 680px; height: 680px;
       transform: translate(-50%, -50%);
-    }
-    .ring {
-      position: absolute;
-      inset: 0;
-      border: 1px solid #7eb0ff35;
       border-radius: 50%;
-      box-shadow: 0 0 45px #367fff0b, inset 0 0 45px #367fff0a;
+      opacity: .9;
     }
-    .ring.inner {
-      inset: 56px;
-      border-color: #8abaff30;
+    .portal-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 1px solid #78aeff42;
+      box-shadow: 0 0 60px #347cff12, inset 0 0 50px #347cff0d;
     }
-    .ring.orbit {
-      inset: 18px;
-      border-style: dashed;
-      border-color: #6fa7ff40;
-      border-width: 1px;
+    .portal-ring.r2 { inset: 38px; border-color: #a8ccff34; border-style: dashed; }
+    .portal-ring.r3 { inset: 92px; border-color: #4c91ff55; border-width: 2px; }
+    .portal-ring.r4 { inset: 136px; border-color: #a8ccff26; border-style: dotted; }
+    .portal-core {
+      position: absolute; inset: 185px; border-radius: 50%;
+      background: radial-gradient(circle, #3b83ff18 0%, #10284c16 46%, transparent 72%);
+      box-shadow: 0 0 85px #347cff1c, inset 0 0 60px #8abaff0e;
     }
-    .ring.orbit::before {
-      content: "";
-      position: absolute;
-      width: 9px;
-      height: 9px;
-      left: 50%;
-      top: -5px;
-      border-radius: 50%;
-      background: var(--blue-bright);
-      box-shadow: 0 0 18px 5px #4c8dff99;
+    .portal-notch {
+      position: absolute; left: 50%; top: -8px;
+      width: 3px; height: 34px; margin-left: -1.5px;
+      background: linear-gradient(#d7eaff, #3b84ff00);
+      box-shadow: 0 0 18px 3px #62a0ff66;
+      transform-origin: 50% 348px;
     }
-    .ring.pulse {
-      inset: 92px;
-      border-color: #83b5ff80;
-      box-shadow: 0 0 30px #4c8dff25;
+    .portal-arc {
+      position: absolute; inset: 18px; border-radius: 50%;
+      border: 5px solid transparent;
+      border-top-color: #8fc0ff8a;
+      border-right-color: #4b8fff32;
+      filter: drop-shadow(0 0 12px #448dff77);
     }
-    .emblem {
-      position: absolute;
-      left: 50%;
-      top: 39%;
-      width: 150px;
-      height: 150px;
-      display: grid;
-      place-items: center;
-      transform: translate(-50%, -50%);
-      filter: drop-shadow(0 0 28px #397cff44);
+    .light-cone {
+      position: absolute; left: 50%; top: 8%;
+      width: 740px; height: 760px; transform: translateX(-50%);
+      background: conic-gradient(from 162deg at 50% 43%, transparent 0deg, #468cff08 12deg, #72aaff15 17deg, transparent 22deg, transparent 38deg, #4a8cff0c 44deg, transparent 50deg, transparent 360deg);
+      filter: blur(3px); opacity: .8;
+      mask-image: radial-gradient(ellipse at 50% 42%, #000 3%, transparent 77%);
     }
-    .emblem svg { width: 100%; height: 100%; overflow: visible; }
-    .emblem .frame {
-      fill: #08111f;
-      fill-opacity: .82;
-      stroke: #b9d2ff;
-      stroke-opacity: .8;
-      stroke-width: 2.2;
+    .comet {
+      position: absolute; top: 40%; left: -1050px; width: 1120px; height: 5px;
+      transform: rotate(-8deg);
+      background: linear-gradient(90deg, transparent 0%, #3e83ff00 40%, #5fa2ff55 76%, #e2f1ff 94%, transparent 100%);
+      box-shadow: 0 0 18px 3px #4d91ff88, 0 0 64px 10px #2874ff33;
+      opacity: .9;
     }
-    .emblem .glyph {
-      fill: none;
-      stroke: #f4f7ff;
-      stroke-width: 8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .comet::after {
+      content: ""; position: absolute; right: 90px; top: -16px; width: 90px; height: 37px;
+      border-radius: 50%; background: #b9d9ff; filter: blur(16px);
+      box-shadow: 0 0 46px 16px #438dff99;
     }
-    .emblem .play {
-      fill: var(--blue-bright);
-      filter: drop-shadow(0 0 9px #4c8dff);
-    }
-    .eyebrow {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 555px;
-      text-align: center;
-      color: #a9c7ff;
-      font: 600 14px/1 monospace;
-      letter-spacing: .48em;
-      text-indent: .48em;
-    }
-    .brand {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 598px;
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 22px;
-      margin: 0;
-      white-space: nowrap;
-      font-size: 106px;
-      line-height: 1;
-      font-weight: 750;
-      letter-spacing: .13em;
-      text-indent: .13em;
-    }
-    #diemon { display: inline-block; }
-    #diemon .gm-char { display: inline-block; }
-    #tv {
-      color: var(--blue-bright);
-      font-size: .72em;
-      font-weight: 650;
-      letter-spacing: .12em;
-      text-shadow: 0 0 28px #4c8dff88;
-    }
-    .divider {
-      position: absolute;
-      left: 50%;
-      top: 735px;
-      width: 430px;
-      height: 1px;
-      transform: translateX(-50%);
-      transform-origin: center;
-      background: linear-gradient(90deg, transparent, #80adff 20%, #f4f7ff 50%, #80adff 80%, transparent);
-      box-shadow: 0 0 16px #4c8dff77;
-    }
-    .tagline {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 763px;
-      text-align: center;
-      color: #a8b5ca;
-      font: 500 15px/1 monospace;
-      letter-spacing: .38em;
-      text-indent: .38em;
-    }
-    .boot-status {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 106px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      color: #8091ad;
-      font: 11px/1 monospace;
-      letter-spacing: .3em;
-    }
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--blue-bright);
-      box-shadow: 0 0 12px 3px #4c8dff88;
-    }
-    .boot-bar {
-      position: absolute;
-      left: 50%;
-      bottom: 76px;
-      width: 170px;
-      height: 2px;
-      overflow: hidden;
-      transform: translateX(-50%);
-      background: #8ebaff20;
-    }
-    .boot-fill {
-      width: 100%;
-      height: 100%;
-      transform: scaleX(0);
-      transform-origin: left center;
-      background: linear-gradient(90deg, #397fff, #c5dcff);
-      box-shadow: 0 0 12px #4c8dff;
-    }
-    .scanline {
-      position: absolute;
-      z-index: 8;
-      top: 0;
-      bottom: 0;
-      left: -30%;
-      width: 18%;
-      transform: skewX(-18deg);
-      background: linear-gradient(90deg, transparent, #a9caff0a 25%, #b7d4ff20 50%, #a9caff0a 75%, transparent);
-      filter: blur(7px);
+    .flare {
+      position: absolute; left: 50%; top: 42%; width: 860px; height: 3px;
+      transform: translate(-50%, -50%) scaleX(0);
+      background: linear-gradient(90deg, transparent, #83baff55 26%, #f5fbff 50%, #83baff55 74%, transparent);
+      box-shadow: 0 0 22px 6px #438dff55, 0 0 75px 18px #347cff22;
       opacity: 0;
     }
+    .flare.vertical {
+      width: 3px; height: 720px;
+      background: linear-gradient(transparent, #7fb4ff55 30%, #f5fbff 50%, #7fb4ff55 70%, transparent);
+      box-shadow: 0 0 20px 6px #438dff44;
+    }
+    .energy-lines {
+      position: absolute; left: 50%; top: 42%; width: 1000px; height: 1000px;
+      transform: translate(-50%, -50%); opacity: .5;
+    }
+    .energy-lines i {
+      position: absolute; left: 50%; top: 50%; width: 460px; height: 1px;
+      transform-origin: 0 50%;
+      background: linear-gradient(90deg, #b8d9ff99, #3b83ff44 28%, transparent);
+      box-shadow: 0 0 8px #438dff55;
+    }
+    .logo-shadow {
+      position: absolute; left: 50%; top: 43%;
+      width: 280px; height: 68px; margin-left: -140px; margin-top: 150px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, #000c, #0a193100 70%);
+      filter: blur(16px); opacity: .7;
+    }
+    .emblem {
+      position: absolute; left: 50%; top: 42%;
+      width: 270px; height: 270px;
+      margin-left: -135px; margin-top: -135px;
+      opacity: 0; transform: scale(.35) rotate(-18deg);
+      filter: drop-shadow(0 22px 44px #000a) drop-shadow(0 0 34px #367fff66);
+    }
+    .emblem svg { width: 100%; height: 100%; overflow: visible; }
+    .emblem .outer {
+      fill: url(#shell); stroke: url(#edge); stroke-width: 3.2;
+    }
+    .emblem .inner-edge {
+      fill: none; stroke: #f4f8ff9c; stroke-width: 1.3;
+    }
+    .emblem .d-mark {
+      fill: none; stroke: url(#chrome); stroke-width: 17;
+      stroke-linecap: round; stroke-linejoin: round;
+      filter: drop-shadow(0 0 9px #ffffff44);
+    }
+    .emblem .play-mark {
+      fill: url(#blueglass);
+      stroke: #d8eaff; stroke-opacity: .72; stroke-width: 2;
+      filter: drop-shadow(0 0 13px #438dff);
+    }
+    .emblem .micro-ring {
+      fill: none; stroke: #a9cfff66; stroke-width: 1.4;
+      stroke-dasharray: 4 9;
+    }
+    .emblem-sheen {
+      position: absolute; inset: 0; overflow: hidden; border-radius: 32%;
+      opacity: 0; pointer-events: none;
+    }
+    .emblem-sheen i {
+      content: ""; position: absolute; top: -30%; bottom: -30%; left: -70%;
+      width: 30%; transform: skewX(-22deg);
+      background: linear-gradient(90deg, transparent, #ffffffc9, #a3caff99, transparent);
+      filter: blur(4px);
+    }
+    .word-lockup {
+      position: absolute; left: 0; right: 0; top: 620px;
+      display: flex; align-items: baseline; justify-content: center; gap: 23px;
+      opacity: 1;
+    }
+    #word-main {
+      margin: 0; font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 128px; line-height: 1; font-weight: 700;
+      letter-spacing: .25em; text-indent: .25em;
+      color: #d8e1ef;
+      text-shadow: 0 0 26px #80aaff22, 0 4px 22px #000;
+      white-space: nowrap;
+    }
+    #word-main .gm-char { display: inline-block; }
+    #word-tv {
+      margin: 0; font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 94px; line-height: 1; font-weight: 600;
+      letter-spacing: .11em; color: #80b7ff;
+      text-shadow: 0 0 22px #347cff99, 0 0 54px #347cff66;
+      opacity: 0; transform: translateX(28px);
+    }
+    .word-sheen {
+      position: absolute; left: 50%; top: 620px; width: 1050px; height: 150px;
+      transform: translateX(-50%); pointer-events: none; overflow: hidden; opacity: 0;
+    }
+    #word-sheen i {
+      content: ""; position: absolute; top: -60%; bottom: -60%; left: -45%;
+      width: 18%; transform: skewX(-24deg);
+      background: linear-gradient(90deg, transparent, #edf6ffbb, #76adff99, transparent);
+      filter: blur(9px);
+    }
+    .rule {
+      position: absolute; left: 50%; top: 780px; width: 540px; height: 1px;
+      transform: translateX(-50%) scaleX(0); transform-origin: center;
+      background: linear-gradient(90deg, transparent, #4a8fff77 18%, #c4ddff 50%, #4a8fff77 82%, transparent);
+      box-shadow: 0 0 14px #4b8fff88;
+    }
+    .tagline {
+      position: absolute; left: 0; right: 0; top: 812px; margin: 0;
+      text-align: center; color: #c0cde0;
+      font: 500 25px/1 "Space Grotesk", Inter, sans-serif;
+      letter-spacing: .43em; text-indent: .43em;
+      opacity: 0; transform: translateY(18px);
+    }
+    .micro {
+      position: absolute; left: 0; right: 0; text-align: center;
+      color: #71839f; font: 11px/1 monospace; letter-spacing: .34em;
+      opacity: 0; white-space: nowrap;
+    }
+    #micro-top { top: 105px; }
+    #micro-bottom { bottom: 128px; }
+    .status {
+      position: absolute; left: 0; right: 0; bottom: 86px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      font: 11px/1 monospace; letter-spacing: .32em; color: #a4b5ce;
+      opacity: 0;
+    }
+    .status-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #8fc1ff; box-shadow: 0 0 13px 4px #438dff99;
+    }
+    .progress {
+      position: absolute; left: 50%; bottom: 61px; width: 220px; height: 2px;
+      margin-left: -110px; background: #86b8ff22; overflow: hidden; opacity: 0;
+    }
+    .progress-fill {
+      width: 100%; height: 100%; transform: scaleX(0); transform-origin: left;
+      background: linear-gradient(90deg, #347cff, #d6eaff);
+      box-shadow: 0 0 12px 2px #438dff;
+    }
+    .corner {
+      position: absolute; width: 44px; height: 44px; opacity: 0;
+      border-color: #6d9fdf66; border-style: solid;
+    }
+    .tl { top: 54px; left: 54px; border-width: 1px 0 0 1px; }
+    .tr { top: 54px; right: 54px; border-width: 1px 1px 0 0; }
+    .bl { bottom: 54px; left: 54px; border-width: 0 0 1px 1px; }
+    .br { bottom: 54px; right: 54px; border-width: 0 1px 1px 0; }
+    .letterbox {
+      position: absolute; left: 0; right: 0; height: 54px;
+      background: #010205; z-index: 20;
+      transform: scaleY(0); transform-origin: top;
+    }
+    #bar-top { top: 0; }
+    #bar-bottom { bottom: 0; transform-origin: bottom; }
+    .scan {
+      position: absolute; inset: 0; z-index: 12; pointer-events: none;
+      opacity: .09;
+      background: repeating-linear-gradient(0deg, #d9e9ff0b 0px, #d9e9ff0b 1px, transparent 1px, transparent 4px);
+      mix-blend-mode: screen;
+    }
     .grain {
-      position: absolute;
-      inset: 0;
-      z-index: 9;
-      opacity: .13;
-      pointer-events: none;
-      background-image: repeating-linear-gradient(0deg, #ffffff08 0, #ffffff08 1px, transparent 1px, transparent 3px);
+      position: absolute; inset: -30%; z-index: 13; pointer-events: none;
+      opacity: .075; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grain-drift .42s steps(4) infinite;
+    }
+    @keyframes grain-drift {
+      0% { transform: translate(0,0); }
+      25% { transform: translate(-2%,1%); }
+      50% { transform: translate(1%,-2%); }
+      75% { transform: translate(2%,2%); }
+    }
+    .vignette {
+      position: absolute; inset: 0; z-index: 14; pointer-events: none;
+      background: radial-gradient(ellipse 78% 76% at 50% 47%, transparent 42%, #000 100%);
+      opacity: .78;
     }
   </style>
 </head>
 <body>
-  <main class="scene">
-    <div class="nebula" id="nebula"></div>
-    <div class="stars" id="stars"></div>
-    <div class="grid" id="grid"></div>
-    <div class="horizon" id="horizon"></div>
+  <main class="scene" id="scene" data-camera="push 1.07">
+    <div class="world" id="world">
+      <div class="nebula" id="nebula-a"></div>
+      <div class="nebula" id="nebula-b"></div>
+      <div class="nebula" id="nebula-core"></div>
+      <div class="starfield"></div>
+      <div class="far-dust"></div>
+      <div class="floor-grid" id="floor-grid"></div>
+      <div class="horizon" id="horizon"></div>
+      <div class="light-cone" id="light-cone"></div>
 
-    <div class="ring-system" id="ringSystem" aria-hidden="true">
-      <div class="ring outer"></div>
-      <div class="ring inner"></div>
-      <div class="ring orbit" id="orbit"></div>
-      <div class="ring pulse" id="pulse"></div>
+      <div class="portal" id="portal">
+        <div class="portal-ring r1"></div>
+        <div class="portal-ring r2"></div>
+        <div class="portal-ring r3"></div>
+        <div class="portal-ring r4"></div>
+        <div class="portal-core"></div>
+        <div class="portal-arc" id="portal-arc"></div>
+        <div class="portal-notch" id="portal-notch"></div>
+      </div>
+      <div class="energy-lines" id="energy-lines"></div>
+      <div class="comet" id="comet"></div>
+      <div class="flare" id="impact-flare"></div>
+      <div class="flare vertical" id="impact-flare-v"></div>
+
+      <div class="logo-shadow" id="logo-shadow"></div>
+      <div class="emblem" id="emblem" aria-label="DIEMON TV insignia">
+        <svg viewBox="0 0 320 320" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3f8ff"/>
+              <stop offset=".18" stop-color="#7d8fa9"/>
+              <stop offset=".42" stop-color="#25364f"/>
+              <stop offset=".68" stop-color="#0b1525"/>
+              <stop offset="1" stop-color="#a9c6ee"/>
+            </linearGradient>
+            <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".45" stop-color="#7e9abf"/>
+              <stop offset="1" stop-color="#d7e9ff"/>
+            </linearGradient>
+            <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".34" stop-color="#b4c8e4"/>
+              <stop offset=".55" stop-color="#647994"/>
+              <stop offset=".76" stop-color="#f2f7ff"/>
+              <stop offset="1" stop-color="#8197b5"/>
+            </linearGradient>
+            <linearGradient id="blueglass" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c8e4ff"/>
+              <stop offset=".3" stop-color="#64aaff"/>
+              <stop offset="1" stop-color="#1452ba"/>
+            </linearGradient>
+          </defs>
+          <rect class="outer" x="23" y="23" width="274" height="274" rx="84"/>
+          <rect class="inner-edge" x="34" y="34" width="252" height="252" rx="75"/>
+          <circle class="micro-ring" cx="160" cy="160" r="118"/>
+          <path class="d-mark" d="M112 79V241H153C208 241 245 209 245 160C245 111 208 79 153 79H112Z"/>
+          <path class="play-mark" d="M143 123L202 160L143 197Z"/>
+        </svg>
+        <div class="emblem-sheen" id="emblem-sheen"><i></i></div>
+      </div>
+
+      <div class="word-lockup" id="word-lockup">
+        <h1 id="word-main" data-split="chars">DIEMON</h1>
+        <div id="word-tv">TV</div>
+      </div>
+      <div class="word-sheen" id="word-sheen"><i></i></div>
+      <div class="rule" id="rule"></div>
+      <p class="tagline" id="tagline">YAYIN BAŞLIYOR</p>
+      <div class="micro" id="micro-top">DTV  /  BROADCAST SYSTEM  /  001</div>
+      <div class="micro" id="micro-bottom">PICTURE LOCKED  ·  AUDIO SYNCED  ·  SIGNAL STABLE</div>
+      <div class="status" id="status">
+        <span class="status-dot"></span><span>SİNYAL KİLİTLENDİ</span>
+      </div>
+      <div class="progress" id="progress"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <i class="corner tl" id="corner-tl"></i>
+      <i class="corner tr" id="corner-tr"></i>
+      <i class="corner bl" id="corner-bl"></i>
+      <i class="corner br" id="corner-br"></i>
     </div>
 
-    <div class="emblem" id="emblem" aria-label="DIEMON TV emblem">
-      <svg viewBox="0 0 200 200" role="img" aria-hidden="true">
-        <rect class="frame" x="19" y="19" width="162" height="162" rx="48"/>
-        <path class="glyph" d="M76 57H105C134 57 151 74 151 100C151 126 134 143 105 143H76V57Z"/>
-        <path class="play" d="M101 83L132 100L101 117Z"/>
-      </svg>
-    </div>
-
-    <div class="eyebrow" id="eyebrow">BOOT SEQUENCE</div>
-    <h1 class="brand" id="brand">
-      <span id="diemon" data-split="chars">DIEMON</span>
-      <span id="tv">TV</span>
-    </h1>
-    <div class="divider" id="divider"></div>
-    <div class="tagline" id="tagline">TELEVISION · REIMAGINED</div>
-
-    <div class="boot-status" id="bootStatus">
-      <span class="status-dot"></span>
-      <span id="statusText">INITIALIZING SYSTEM</span>
-    </div>
-    <div class="boot-bar" id="bootBar"><div class="boot-fill" id="bootFill"></div></div>
-    <div class="scanline" id="scanline"></div>
+    <div class="scan"></div>
     <div class="grain"></div>
     <div class="vignette"></div>
+    <div class="letterbox" id="bar-top"></div>
+    <div class="letterbox" id="bar-bottom"></div>
   </main>
 
   <script>
-    gm.timeline()
-      .from('#nebula', { opacity: 0, scale: .72, duration: 2.4, ease: 'sine.out' }, 0)
-      .from('#stars', { opacity: 0, duration: 1.8, ease: 'sine.out' }, .15)
-      .from('#grid', { opacity: 0, y: 90, duration: 2.1, ease: 'expo.out' }, .2)
-      .from('#horizon', { scaleX: 0, opacity: 0, duration: 1.6, ease: 'expo.out' }, .45)
-      .from('#ringSystem .ring', { opacity: 0, scale: .42, rotate: -42, duration: 1.65, stagger: .16, ease: 'expo.out' }, .65)
-      .to('#orbit', { rotate: 360, duration: 8.5, ease: 'none' }, .9)
-      .from('#emblem', { opacity: 0, scale: .42, filter: 'blur(20px)', duration: 1.35, ease: 'back.out(1.35)' }, 1.25)
-      .to('#pulse', { scale: 1.72, opacity: 0, duration: 1.8, ease: 'sine.out', repeat: 1 }, 1.55)
-      .from('#eyebrow', { y: 16, opacity: 0, duration: .7, ease: 'expo.out' }, 2.55)
-      .from('#diemon .gm-char', { y: 86, opacity: 0, filter: 'blur(13px)', duration: 1, stagger: .075, ease: 'expo.out' }, 2.9)
-      .from('#tv', { x: 28, opacity: 0, filter: 'blur(8px)', duration: .9, ease: 'expo.out' }, 3.42)
-      .from('#divider', { scaleX: 0, opacity: 0, duration: .85, ease: 'expo.inOut' }, 3.82)
-      .from('#tagline', { y: 12, opacity: 0, duration: .75, ease: 'sine.out' }, 4.05)
-      .from('#bootStatus', { opacity: 0, y: 8, duration: .65, ease: 'sine.out' }, 4.55)
-      .from('#bootBar', { opacity: 0, duration: .5 }, 4.7)
-      .to('#bootFill', { scaleX: 1, duration: 4.4, ease: 'sine.inOut' }, 4.85)
-      .to('#scanline', { x: '160%', opacity: .9, duration: 1.55, ease: 'power2.inOut' }, 4.25)
-      .to('#statusText', { opacity: .35, duration: .55, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 5.1)
-      .to('#nebula', { opacity: .62, duration: 2.8, ease: 'sine.inOut' }, 6.5);
+    const tl = gm.timeline('#scene');
+
+    // Dust is already moving in the opening frame: the picture never begins dead.
+    tl.fromTo('#comet', { x: 0, opacity: 0 }, { x: 3000, opacity: 1, duration: 2.35, ease: 'power2.inOut' }, 0)
+      .fromTo('#nebula-a', { x: -90, y: 45, opacity: .08 }, { x: 190, y: -35, opacity: .52, duration: 12, ease: 'sine.inOut' }, 0)
+      .fromTo('#nebula-b', { x: 100, y: 80, opacity: .06 }, { x: -210, y: -110, opacity: .35, duration: 12, ease: 'sine.inOut' }, 0)
+      .fromTo('#nebula-core', { scale: .78, opacity: .08 }, { scale: 1.12, opacity: .54, duration: 7, ease: 'sine.inOut' }, 1.2)
+      .fromTo('#floor-grid', { y: 60, opacity: 0 }, { y: -10, opacity: .42, duration: 3.2, ease: 'expo.out' }, .15)
+      .fromTo('#horizon', { scaleX: .12, opacity: 0 }, { scaleX: 1, opacity: .45, duration: 2.2, ease: 'expo.out' }, .45)
+      .fromTo('#light-cone', { rotate: -9, opacity: 0 }, { rotate: 8, opacity: .8, duration: 8, ease: 'sine.inOut' }, .2)
+      .fromTo('#portal', { scale: .34, rotate: -28, opacity: 0 }, { scale: 1, rotate: 0, opacity: .9, duration: 2.1, ease: 'expo.out' }, .55)
+      .fromTo('#portal-arc', { rotate: -110, scale: .72, opacity: 0 }, { rotate: 250, scale: 1, opacity: 1, duration: 4.8, ease: 'power2.out' }, .8)
+      .to('#portal-notch', { rotate: 330, duration: 9, ease: 'none' }, .4)
+      .to('#portal', { rotate: 12, scale: 1.045, duration: 5.5, ease: 'sine.inOut' }, 2.7)
+      .fromTo('#impact-flare', { scaleX: 0, opacity: 0 }, { scaleX: 1.5, opacity: .9, duration: .52, ease: 'expo.out' }, 3.08)
+      .to('#impact-flare', { scaleX: .25, opacity: 0, duration: .48, ease: 'expo.in' }, 3.58)
+      .fromTo('#impact-flare-v', { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: .56, duration: .38, ease: 'expo.out' }, 3.1)
+      .to('#impact-flare-v', { scaleY: .1, opacity: 0, duration: .44, ease: 'expo.in' }, 3.5)
+      .fromTo('#logo-shadow', { scale: .3, opacity: 0 }, { scale: 1, opacity: .78, duration: .85, ease: 'expo.out' }, 2.95)
+      .fromTo('#emblem', { scale: .3, rotate: -24, opacity: 0, filter: 'blur(18px) brightness(2.2) drop-shadow(0 22px 44px #000a) drop-shadow(0 0 34px #367fff66)' },
+                        { scale: 1, rotate: 0, opacity: 1, filter: 'blur(0px) brightness(1) drop-shadow(0 22px 44px #000a) drop-shadow(0 0 34px #367fff66)', duration: .82, ease: 'back.out(2.0)' }, 3.08)
+      .fromTo('#emblem-sheen', { opacity: 0 }, { opacity: .9, duration: .15, ease: 'sine.out' }, 3.62)
+      .fromTo('#emblem-sheen i', { x: -320 }, { x: 620, duration: .85, ease: 'sine.inOut' }, 3.62)
+      .fromTo('#word-main .gm-char', { y: 105, opacity: 0, filter: 'blur(14px)' },
+                                     { y: 0, opacity: 1, filter: 'blur(0px)', duration: .72, stagger: .045, ease: 'expo.out' }, 4.22)
+      .fromTo('#word-main', { letterSpacing: '.25em', textIndent: '.25em' },
+                            { letterSpacing: '.065em', textIndent: '.065em', duration: 1.35, ease: 'expo.out' }, 4.22)
+      .fromTo('#word-tv', { x: 34, opacity: 0, filter: 'blur(8px)' },
+                          { x: 0, opacity: 1, filter: 'blur(0px)', duration: .68, ease: 'expo.out' }, 4.75)
+      .fromTo('#rule', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: .8, ease: 'expo.inOut' }, 5.52)
+      .fromTo('#tagline', { y: 18, opacity: 0, filter: 'blur(6px)' },
+                          { y: 0, opacity: 1, filter: 'blur(0px)', duration: .72, ease: 'expo.out' }, 5.9)
+      .fromTo('#word-sheen', { opacity: 0 }, { opacity: .9, duration: .16 }, 6.45)
+      .fromTo('#word-sheen i', { x: -620 }, { x: 1600, duration: 1.4, ease: 'sine.inOut' }, 6.45)
+      .fromTo('#micro-top', { y: -12, opacity: 0 }, { y: 0, opacity: .72, duration: .6, ease: 'sine.out' }, 7.3)
+      .fromTo('#micro-bottom', { y: 12, opacity: 0 }, { y: 0, opacity: .62, duration: .6, ease: 'sine.out' }, 7.55)
+      .fromTo('.corner', { scale: .5, opacity: 0 }, { scale: 1, opacity: .75, duration: .6, stagger: .06, ease: 'expo.out' }, 7.45)
+      .fromTo('#status', { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'sine.out' }, 8.72)
+      .fromTo('#progress', { opacity: 0 }, { opacity: .72, duration: .4 }, 8.8)
+      .fromTo('#progress-fill', { scaleX: 0 }, { scaleX: 1, duration: 2.0, ease: 'sine.inOut' }, 8.9)
+      .to('#emblem', { y: -10, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 7.2)
+      .to('#nebula-core', { opacity: .72, scale: 1.2, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 8.8)
+      .to('#portal-arc', { rotate: 430, duration: 5.8, ease: 'sine.inOut' }, 6.2)
+      .fromTo('#bar-top', { scaleY: 0 }, { scaleY: 1, duration: .7, ease: 'expo.out' }, .18)
+      .fromTo('#bar-bottom', { scaleY: 0 }, { scaleY: 1, duration: .7, ease: 'expo.out' }, .18);
+
+    // Fine radial rays sit behind the emblem and never cross the wordmark.
+    const rayField = document.querySelector('#energy-lines');
+    for (let i = 0; i < 18; i++) {
+      const ray = document.createElement('i');
+      ray.style.rotate = (i * 20) + 'deg';
+      ray.style.opacity = '.0';
+      rayField.appendChild(ray);
+      const angle = i * Math.PI / 9;
+      tl.fromTo(ray, {
+        x: Math.cos(angle) * 22, y: Math.sin(angle) * 22,
+        scaleX: .12, opacity: 0
+      }, {
+        x: Math.cos(angle) * 460, y: Math.sin(angle) * 460,
+        scaleX: 1, opacity: .58, duration: .62, ease: 'expo.out'
+      }, 3.12 + (i % 4) * .012).to(ray, {
+        opacity: 0, scaleX: .5, duration: .7, ease: 'sine.out'
+      }, 3.48);
+    }
+
+    // Hand-authored particles: small, fast, varied; the central mark remains the hero.
+    gm.burst('#scene', {
+      at: .18, kind: 'dust', x: 960, y: 455, count: 34,
+      spread: 270, speed: 520, colors: ['#d6e8ff', '#75aaff', '#347cff'], behind: '#portal'
+    });
+    gm.burst('#scene', {
+      at: 3.1, kind: 'sparks', x: 960, y: 450, count: 76,
+      spread: 150, speed: 1550, angle: -90,
+      colors: ['#ffffff', '#a8d0ff', '#4d91ff'], behind: '#emblem'
+    });
+    gm.burst('#scene', {
+      at: 3.22, kind: 'dust', x: 960, y: 450, count: 42,
+      spread: 220, speed: 760, colors: ['#cde4ff', '#599dff'], behind: '#emblem'
+    });
+
+    // One impact only: let the synchronized light, sparks and camera movement sell the reveal.
+    gm.camera('#world').shake(3.1, { amount: 13, duration: .34 });
   </script>
 </body>
 </html>

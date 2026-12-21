@@ -1,45 +1,343 @@
 <!doctype html>
-<html lang="en" data-width="1920" data-height="1080" data-fps="30" data-duration="8" data-background="#070b16">
+<html lang="en" data-width="1920" data-height="1080" data-fps="30" data-duration="10" data-background="#020306">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Givemotion Studio — Smoke Test</title>
+  <title>DIEMON TV — Cinematic Boot</title>
   <style>
-    :root { color-scheme: dark; --ink: #f4f7ff; --muted: #91a4c8; --cyan: #65e5ff; }
+    :root {
+      color-scheme: dark;
+      --white: #f4f7ff;
+      --blue: #4c8dff;
+      --blue-bright: #83b5ff;
+      --muted: #7e8ca8;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 50% 48%, #14294b 0%, #091225 48%, #050812 100%); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
-    .scene { position: absolute; inset: 0; display: grid; place-items: center; }
-    .grid { position: absolute; inset: -20%; background-image: linear-gradient(#7db9ff12 1px, transparent 1px), linear-gradient(90deg, #7db9ff12 1px, transparent 1px); background-size: 72px 72px; transform: perspective(800px) rotateX(62deg) scale(1.5); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); opacity: .45; }
-    .orb { position: absolute; width: 460px; height: 460px; border-radius: 50%; border: 1px solid #65e5ff66; box-shadow: 0 0 70px #42cfff22, inset 0 0 70px #42cfff14; }
-    .orb::before, .orb::after { content: ""; position: absolute; inset: 38px; border-radius: 50%; border: 1px solid #65e5ff44; }
-    .orb::after { inset: 90px; border-style: dashed; opacity: .55; }
-    .core { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 18px 8px #65e5ff88, 0 0 70px 24px #65e5ff44; }
-    .eyebrow { position: absolute; top: 260px; color: var(--cyan); letter-spacing: .42em; font: 600 22px/1 monospace; }
-    h1 { position: absolute; top: 355px; margin: 0; font-size: 112px; line-height: 1; letter-spacing: -.055em; font-weight: 700; }
-    .sub { position: absolute; top: 505px; color: var(--muted); font: 24px/1.5 monospace; letter-spacing: .12em; }
-    .footer { position: absolute; bottom: 112px; color: #d6e4ff99; font: 18px/1 monospace; letter-spacing: .2em; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020306;
+      color: var(--white);
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 44%, #101b30 0%, #070b13 35%, #020306 76%),
+        #020306;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 25%, #000 100%);
+      opacity: .8;
+    }
+    .nebula {
+      position: absolute;
+      width: 1100px;
+      height: 680px;
+      left: 50%;
+      top: 42%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse, #1e4d9630 0%, #1235681a 36%, transparent 72%);
+      filter: blur(28px);
+      opacity: .9;
+    }
+    .stars {
+      position: absolute;
+      inset: 0;
+      opacity: .32;
+      background-image:
+        radial-gradient(circle, #dceaff 0 1px, transparent 1.7px),
+        radial-gradient(circle, #75aaff 0 .8px, transparent 1.5px),
+        radial-gradient(circle, #ffffff 0 .7px, transparent 1.4px);
+      background-size: 173px 173px, 257px 257px, 113px 113px;
+      background-position: 11px 23px, 83px 51px, 47px 91px;
+      mask-image: radial-gradient(ellipse at center, #000 5%, transparent 78%);
+    }
+    .grid {
+      position: absolute;
+      left: -15%;
+      right: -15%;
+      bottom: -390px;
+      height: 760px;
+      background-image:
+        linear-gradient(#6fa9ff12 1px, transparent 1px),
+        linear-gradient(90deg, #6fa9ff12 1px, transparent 1px);
+      background-size: 80px 80px;
+      transform: perspective(760px) rotateX(69deg);
+      transform-origin: center top;
+      mask-image: linear-gradient(transparent 0%, #000 28%, #000 75%, transparent 100%);
+      opacity: .42;
+    }
+    .horizon {
+      position: absolute;
+      left: 15%;
+      right: 15%;
+      top: 62%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #4c8dff55 25%, #b5d3ff 50%, #4c8dff55 75%, transparent);
+      box-shadow: 0 0 24px 4px #367fff30;
+      opacity: .5;
+    }
+    .ring-system {
+      position: absolute;
+      width: 590px;
+      height: 590px;
+      left: 50%;
+      top: 39%;
+      transform: translate(-50%, -50%);
+    }
+    .ring {
+      position: absolute;
+      inset: 0;
+      border: 1px solid #7eb0ff35;
+      border-radius: 50%;
+      box-shadow: 0 0 45px #367fff0b, inset 0 0 45px #367fff0a;
+    }
+    .ring.inner {
+      inset: 56px;
+      border-color: #8abaff30;
+    }
+    .ring.orbit {
+      inset: 18px;
+      border-style: dashed;
+      border-color: #6fa7ff40;
+      border-width: 1px;
+    }
+    .ring.orbit::before {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      left: 50%;
+      top: -5px;
+      border-radius: 50%;
+      background: var(--blue-bright);
+      box-shadow: 0 0 18px 5px #4c8dff99;
+    }
+    .ring.pulse {
+      inset: 92px;
+      border-color: #83b5ff80;
+      box-shadow: 0 0 30px #4c8dff25;
+    }
+    .emblem {
+      position: absolute;
+      left: 50%;
+      top: 39%;
+      width: 150px;
+      height: 150px;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 28px #397cff44);
+    }
+    .emblem svg { width: 100%; height: 100%; overflow: visible; }
+    .emblem .frame {
+      fill: #08111f;
+      fill-opacity: .82;
+      stroke: #b9d2ff;
+      stroke-opacity: .8;
+      stroke-width: 2.2;
+    }
+    .emblem .glyph {
+      fill: none;
+      stroke: #f4f7ff;
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .emblem .play {
+      fill: var(--blue-bright);
+      filter: drop-shadow(0 0 9px #4c8dff);
+    }
+    .eyebrow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 555px;
+      text-align: center;
+      color: #a9c7ff;
+      font: 600 14px/1 monospace;
+      letter-spacing: .48em;
+      text-indent: .48em;
+    }
+    .brand {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 598px;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 22px;
+      margin: 0;
+      white-space: nowrap;
+      font-size: 106px;
+      line-height: 1;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-indent: .13em;
+    }
+    #diemon { display: inline-block; }
+    #diemon .gm-char { display: inline-block; }
+    #tv {
+      color: var(--blue-bright);
+      font-size: .72em;
+      font-weight: 650;
+      letter-spacing: .12em;
+      text-shadow: 0 0 28px #4c8dff88;
+    }
+    .divider {
+      position: absolute;
+      left: 50%;
+      top: 735px;
+      width: 430px;
+      height: 1px;
+      transform: translateX(-50%);
+      transform-origin: center;
+      background: linear-gradient(90deg, transparent, #80adff 20%, #f4f7ff 50%, #80adff 80%, transparent);
+      box-shadow: 0 0 16px #4c8dff77;
+    }
+    .tagline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 763px;
+      text-align: center;
+      color: #a8b5ca;
+      font: 500 15px/1 monospace;
+      letter-spacing: .38em;
+      text-indent: .38em;
+    }
+    .boot-status {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 106px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: #8091ad;
+      font: 11px/1 monospace;
+      letter-spacing: .3em;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue-bright);
+      box-shadow: 0 0 12px 3px #4c8dff88;
+    }
+    .boot-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 76px;
+      width: 170px;
+      height: 2px;
+      overflow: hidden;
+      transform: translateX(-50%);
+      background: #8ebaff20;
+    }
+    .boot-fill {
+      width: 100%;
+      height: 100%;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: linear-gradient(90deg, #397fff, #c5dcff);
+      box-shadow: 0 0 12px #4c8dff;
+    }
+    .scanline {
+      position: absolute;
+      z-index: 8;
+      top: 0;
+      bottom: 0;
+      left: -30%;
+      width: 18%;
+      transform: skewX(-18deg);
+      background: linear-gradient(90deg, transparent, #a9caff0a 25%, #b7d4ff20 50%, #a9caff0a 75%, transparent);
+      filter: blur(7px);
+      opacity: 0;
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      opacity: .13;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(0deg, #ffffff08 0, #ffffff08 1px, transparent 1px, transparent 3px);
+    }
   </style>
 </head>
 <body>
   <main class="scene">
-    <div class="grid"></div><div class="orb" id="orb"></div><div class="core" id="core"></div>
-    <div class="eyebrow" id="eyebrow">SIGNAL / 001</div>
-    <h1 id="title" data-split="chars">GIVEMOTION</h1>
-    <div class="sub" id="subtitle">RENDER PIPELINE ONLINE</div>
-    <div class="footer" id="footer">GITHUB ACTIONS · MP4 OUTPUT</div>
+    <div class="nebula" id="nebula"></div>
+    <div class="stars" id="stars"></div>
+    <div class="grid" id="grid"></div>
+    <div class="horizon" id="horizon"></div>
+
+    <div class="ring-system" id="ringSystem" aria-hidden="true">
+      <div class="ring outer"></div>
+      <div class="ring inner"></div>
+      <div class="ring orbit" id="orbit"></div>
+      <div class="ring pulse" id="pulse"></div>
+    </div>
+
+    <div class="emblem" id="emblem" aria-label="DIEMON TV emblem">
+      <svg viewBox="0 0 200 200" role="img" aria-hidden="true">
+        <rect class="frame" x="19" y="19" width="162" height="162" rx="48"/>
+        <path class="glyph" d="M76 57H105C134 57 151 74 151 100C151 126 134 143 105 143H76V57Z"/>
+        <path class="play" d="M101 83L132 100L101 117Z"/>
+      </svg>
+    </div>
+
+    <div class="eyebrow" id="eyebrow">BOOT SEQUENCE</div>
+    <h1 class="brand" id="brand">
+      <span id="diemon" data-split="chars">DIEMON</span>
+      <span id="tv">TV</span>
+    </h1>
+    <div class="divider" id="divider"></div>
+    <div class="tagline" id="tagline">TELEVISION · REIMAGINED</div>
+
+    <div class="boot-status" id="bootStatus">
+      <span class="status-dot"></span>
+      <span id="statusText">INITIALIZING SYSTEM</span>
+    </div>
+    <div class="boot-bar" id="bootBar"><div class="boot-fill" id="bootFill"></div></div>
+    <div class="scanline" id="scanline"></div>
+    <div class="grain"></div>
+    <div class="vignette"></div>
   </main>
+
   <script>
     gm.timeline()
-      .from('.grid', { opacity: 0, scale: 1.8, duration: 1.8, ease: 'sine.out' }, 0)
-      .from('#orb', { scale: .35, opacity: 0, rotate: -35, duration: 1.5, ease: 'expo.out' }, .1)
-      .to('#orb', { scale: 1.08, duration: 3.2, ease: 'sine.inOut' }, 1.5)
-      .from('#core', { scale: 0, opacity: 0, duration: .8, ease: 'back.out(1.8)' }, .65)
-      .to('#core', { scale: 1.8, opacity: .65, duration: 1.2, ease: 'sine.inOut', repeat: 2, yoyo: true }, 1.2)
-      .from('#eyebrow', { y: 22, opacity: 0, duration: .7, ease: 'expo.out' }, .65)
-      .from('#title .gm-char', { y: 100, opacity: 0, filter: 'blur(12px)', duration: .8, stagger: .055, ease: 'expo.out' }, 1)
-      .from('#subtitle', { y: 18, opacity: 0, duration: .7, ease: 'sine.out' }, 2.15)
-      .from('#footer', { opacity: 0, duration: .8 }, 3.2)
-      .to('#orb', { rotate: 18, duration: 4, ease: 'sine.inOut' }, 2.5);
+      .from('#nebula', { opacity: 0, scale: .72, duration: 2.4, ease: 'sine.out' }, 0)
+      .from('#stars', { opacity: 0, duration: 1.8, ease: 'sine.out' }, .15)
+      .from('#grid', { opacity: 0, y: 90, duration: 2.1, ease: 'expo.out' }, .2)
+      .from('#horizon', { scaleX: 0, opacity: 0, duration: 1.6, ease: 'expo.out' }, .45)
+      .from('#ringSystem .ring', { opacity: 0, scale: .42, rotate: -42, duration: 1.65, stagger: .16, ease: 'expo.out' }, .65)
+      .to('#orbit', { rotate: 360, duration: 8.5, ease: 'none' }, .9)
+      .from('#emblem', { opacity: 0, scale: .42, filter: 'blur(20px)', duration: 1.35, ease: 'back.out(1.35)' }, 1.25)
+      .to('#pulse', { scale: 1.72, opacity: 0, duration: 1.8, ease: 'sine.out', repeat: 1 }, 1.55)
+      .from('#eyebrow', { y: 16, opacity: 0, duration: .7, ease: 'expo.out' }, 2.55)
+      .from('#diemon .gm-char', { y: 86, opacity: 0, filter: 'blur(13px)', duration: 1, stagger: .075, ease: 'expo.out' }, 2.9)
+      .from('#tv', { x: 28, opacity: 0, filter: 'blur(8px)', duration: .9, ease: 'expo.out' }, 3.42)
+      .from('#divider', { scaleX: 0, opacity: 0, duration: .85, ease: 'expo.inOut' }, 3.82)
+      .from('#tagline', { y: 12, opacity: 0, duration: .75, ease: 'sine.out' }, 4.05)
+      .from('#bootStatus', { opacity: 0, y: 8, duration: .65, ease: 'sine.out' }, 4.55)
+      .from('#bootBar', { opacity: 0, duration: .5 }, 4.7)
+      .to('#bootFill', { scaleX: 1, duration: 4.4, ease: 'sine.inOut' }, 4.85)
+      .to('#scanline', { x: '160%', opacity: .9, duration: 1.55, ease: 'power2.inOut' }, 4.25)
+      .to('#statusText', { opacity: .35, duration: .55, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 5.1)
+      .to('#nebula', { opacity: .62, duration: 2.8, ease: 'sine.inOut' }, 6.5);
   </script>
 </body>
 </html>

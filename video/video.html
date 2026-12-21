@@ -1,29 +1,89 @@
 <!doctype html>
-<!-- DIEMON TV — drawn monogram / premium startup -->
-<html lang="en" data-width="1920" data-height="1080" data-fps="60" data-duration="5.8" data-background="#000000">
+<!-- DIEMON TV — Xiaomi-inspired drawn logo with a continuous orbiting light animation -->
+<html lang="en" data-width="1920" data-height="1080" data-fps="60" data-duration="7.4" data-background="#000000">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIEMON TV — Drawn Premium Boot</title>
+<title>DIEMON TV — Orbiting Signature Boot</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}
 .screen{position:absolute;inset:0;display:grid;place-items:center;background:#000;overflow:hidden}
-.lockup{position:relative;width:320px;height:270px;display:flex;align-items:center;flex-direction:column;justify-content:center}
-.softlight{position:absolute;top:20px;width:230px;height:210px;border-radius:50%;background:radial-gradient(ellipse,#dbeaff24 0%,#3779c910 42%,transparent 72%);filter:blur(22px);opacity:0}
-.icon{position:relative;width:112px;height:112px;filter:drop-shadow(0 0 0 #8dbbff00)}
+.lockup{position:relative;width:440px;height:430px;display:flex;align-items:center;flex-direction:column;justify-content:center}
+.orbit-glow{position:absolute;left:50%;top:42%;width:410px;height:410px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#0d4caa16 0%,#07316b0d 42%,transparent 70%);filter:blur(20px);opacity:0}
+.orbits{position:absolute;left:50%;top:42%;width:360px;height:360px;transform:translate(-50%,-50%);opacity:0;filter:drop-shadow(0 0 9px #147aff60)}
+.orbits svg{width:100%;height:100%;overflow:visible}
+.orbit-guide{fill:none;stroke:#1c70d8;stroke-width:1;stroke-dasharray:2 10;opacity:.2}
+.outer-dots{transform-origin:180px 180px}
+.inner-dots{transform-origin:180px 180px}
+.comet{fill:none;stroke:url(#cometGrad);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:32 820;opacity:.95;filter:drop-shadow(0 0 5px #4b9dff)}
+.icon{position:absolute;left:50%;top:42%;width:108px;height:108px;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 0 0 #8dbbff00)}
 .icon svg{width:100%;height:100%;overflow:visible}
 .tile-fill{fill:#f6f7f9;opacity:0}
 .tile-outline{fill:none;stroke:#f6f7f9;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420}
 .letter{fill:none;stroke:#05070a;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:205;stroke-dashoffset:205}
-.wordmark{margin:25px 0 0 0;font-size:24px;font-weight:600;letter-spacing:.31em;line-height:1;color:#f1f3f7;opacity:0;transform:translateY(8px);white-space:nowrap;text-shadow:0 0 18px #9bbfff18}
-.wordmark .tv{color:#9cbfff}
-.reflection{position:absolute;top:0;left:-70%;width:28%;height:112px;opacity:0;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff24 35%,#fff 50%,#d9eaff44 65%,transparent);filter:blur(5px);pointer-events:none}
+.wordmark{position:absolute;top:calc(42% + 222px);margin:0;font-size:25px;font-weight:600;letter-spacing:.31em;line-height:1;color:#f1f3f7;opacity:0;transform:translateY(9px);white-space:nowrap;text-shadow:0 0 20px #9bbfff22}
+.wordmark .tv{color:#398bff}
+.reflection{position:absolute;inset:0;left:-65%;width:32%;opacity:0;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff22 35%,#fff 50%,#d9eaff40 65%,transparent);filter:blur(5px);pointer-events:none}
 </style>
 </head>
 <body>
 <main class="screen" id="screen">
  <div class="lockup">
-  <div class="softlight" id="softlight"></div>
+  <div class="orbit-glow" id="orbit-glow"></div>
+  <div class="orbits" id="orbits">
+   <svg viewBox="0 0 360 360" aria-hidden="true">
+    <defs><linearGradient id="cometGrad"><stop offset="0" stop-color="#1474ed" stop-opacity="0"/><stop offset=".7" stop-color="#4c9cff"/><stop offset="1" stop-color="#d9edff"/></linearGradient></defs>
+    <circle class="orbit-guide" cx="180" cy="180" r="137"/>
+    <circle class="orbit-guide" cx="180" cy="180" r="111"/>
+    <g class="outer-dots" id="outer-dots"><circle cx="180.00" cy="43.00" r="4.1" fill="#2784ff" opacity="0.44"/>
+<circle cx="210.49" cy="46.43" r="4.1" fill="#2784ff" opacity="0.46"/>
+<circle cx="239.44" cy="56.57" r="4.1" fill="#2784ff" opacity="0.48"/>
+<circle cx="265.42" cy="72.89" r="4.1" fill="#2784ff" opacity="0.50"/>
+<circle cx="287.11" cy="94.58" r="4.1" fill="#2784ff" opacity="0.52"/>
+<circle cx="303.43" cy="120.56" r="4.1" fill="#2784ff" opacity="0.54"/>
+<circle cx="313.57" cy="149.51" r="4.1" fill="#2784ff" opacity="0.56"/>
+<circle cx="317.00" cy="180.00" r="4.1" fill="#2784ff" opacity="0.58"/>
+<circle cx="313.57" cy="210.49" r="4.1" fill="#2784ff" opacity="0.60"/>
+<circle cx="303.43" cy="239.44" r="4.1" fill="#2784ff" opacity="0.61"/>
+<circle cx="287.11" cy="265.42" r="4.1" fill="#2784ff" opacity="0.63"/>
+<circle cx="265.42" cy="287.11" r="4.1" fill="#2784ff" opacity="0.65"/>
+<circle cx="239.44" cy="303.43" r="4.1" fill="#2784ff" opacity="0.67"/>
+<circle cx="210.49" cy="313.57" r="4.1" fill="#2784ff" opacity="0.69"/>
+<circle cx="180.00" cy="317.00" r="4.1" fill="#2784ff" opacity="0.71"/>
+<circle cx="149.51" cy="313.57" r="4.1" fill="#2784ff" opacity="0.73"/>
+<circle cx="120.56" cy="303.43" r="4.1" fill="#2784ff" opacity="0.75"/>
+<circle cx="94.58" cy="287.11" r="4.1" fill="#2784ff" opacity="0.77"/>
+<circle cx="72.89" cy="265.42" r="4.1" fill="#2784ff" opacity="0.79"/>
+<circle cx="56.57" cy="239.44" r="4.1" fill="#2784ff" opacity="0.81"/>
+<circle cx="46.43" cy="210.49" r="4.1" fill="#2784ff" opacity="0.83"/>
+<circle cx="43.00" cy="180.00" r="4.1" fill="#2784ff" opacity="0.85"/>
+<circle cx="46.43" cy="149.51" r="4.1" fill="#2784ff" opacity="0.86"/>
+<circle cx="56.57" cy="120.56" r="4.1" fill="#2784ff" opacity="0.88"/>
+<circle cx="72.89" cy="94.58" r="4.1" fill="#2784ff" opacity="0.90"/>
+<circle cx="94.58" cy="72.89" r="4.1" fill="#2784ff" opacity="0.92"/>
+<circle cx="120.56" cy="56.57" r="4.1" fill="#2784ff" opacity="0.94"/>
+<circle cx="149.51" cy="46.43" r="4.1" fill="#2784ff" opacity="0.96"/><circle cx="180" cy="43" r="5.2" fill="#d9efff"/></g>
+    <g class="inner-dots" id="inner-dots"><circle cx="180.00" cy="69.00" r="2.7" fill="#2784ff" opacity="0.31"/>
+<circle cx="217.96" cy="75.69" r="2.7" fill="#2784ff" opacity="0.33"/>
+<circle cx="251.35" cy="94.97" r="2.7" fill="#2784ff" opacity="0.35"/>
+<circle cx="276.13" cy="124.50" r="2.7" fill="#2784ff" opacity="0.37"/>
+<circle cx="289.31" cy="160.73" r="2.7" fill="#2784ff" opacity="0.39"/>
+<circle cx="289.31" cy="199.27" r="2.7" fill="#2784ff" opacity="0.41"/>
+<circle cx="276.13" cy="235.50" r="2.7" fill="#2784ff" opacity="0.43"/>
+<circle cx="251.35" cy="265.03" r="2.7" fill="#2784ff" opacity="0.45"/>
+<circle cx="217.96" cy="284.31" r="2.7" fill="#2784ff" opacity="0.47"/>
+<circle cx="180.00" cy="291.00" r="2.7" fill="#2784ff" opacity="0.49"/>
+<circle cx="142.04" cy="284.31" r="2.7" fill="#2784ff" opacity="0.51"/>
+<circle cx="108.65" cy="265.03" r="2.7" fill="#2784ff" opacity="0.53"/>
+<circle cx="83.87" cy="235.50" r="2.7" fill="#2784ff" opacity="0.56"/>
+<circle cx="70.69" cy="199.27" r="2.7" fill="#2784ff" opacity="0.58"/>
+<circle cx="70.69" cy="160.73" r="2.7" fill="#2784ff" opacity="0.60"/>
+<circle cx="83.87" cy="124.50" r="2.7" fill="#2784ff" opacity="0.62"/>
+<circle cx="108.65" cy="94.97" r="2.7" fill="#2784ff" opacity="0.64"/>
+<circle cx="142.04" cy="75.69" r="2.7" fill="#2784ff" opacity="0.66"/><circle cx="180" cy="69" r="3.8" fill="#9bcaff"/></g>
+    <circle class="comet" cx="180" cy="180" r="137"/>
+   </svg>
+  </div>
   <div class="icon" id="icon">
    <svg viewBox="0 0 112 112" aria-label="DIEMON TV D monogram">
     <path class="tile-outline" id="tile-outline" d="M34 3H78Q109 3 109 34V78Q109 109 78 109H34Q3 109 3 78V34Q3 3 34 3Z"/>
@@ -38,20 +98,27 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:
 <audio id="sonic" src="diemon-tv-sting.wav" data-start="0.15" data-duration="3.4" data-volume="0.92"></audio>
 <script>
 const tl=gm.timeline('#screen');
-// One deliberate, precise line draw: rounded tile first, then the D monogram.
-tl.fromTo('#tile-outline',{strokeDashoffset:420,opacity:0},{strokeDashoffset:0,opacity:1,duration:1.18,ease:'power2.inOut'},.48)
-.to('#tile-fill',{opacity:1,duration:.32,ease:'sine.out'},1.42)
-.fromTo('#letter',{strokeDashoffset:205,opacity:0},{strokeDashoffset:0,opacity:1,duration:.82,ease:'power2.inOut'},1.58)
-.fromTo('#softlight',{opacity:0,scale:.7},{opacity:1,scale:1,duration:1.05,ease:'sine.out'},1.48)
-.fromTo('#icon',{scale:.96,filter:'drop-shadow(0 0 0px #8dbbff00)'},{scale:1,filter:'drop-shadow(0 0 16px #8dbbff30)',duration:.62,ease:'sine.out'},2.28)
-.fromTo('#wordmark',{opacity:0,y:8,filter:'blur(3px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.72,ease:'expo.out'},2.55)
-.fromTo('#reflection',{left:'-45%',opacity:0},{left:'120%',opacity:1,duration:.92,ease:'sine.inOut'},3.05)
-.to('#reflection',{opacity:0,duration:.18,ease:'sine.out'},3.86)
-.to('#softlight',{opacity:.5,scale:1.04,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:1},3.72)
-.to('#icon',{scale:1.012,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:1},3.72)
-.to('#wordmark',{opacity:0,duration:.38,ease:'sine.in'},5.36)
-.to('#icon',{opacity:0,duration:.38,ease:'sine.in'},5.36)
-.to('#softlight',{opacity:0,duration:.38,ease:'sine.in'},5.36);
+// Draw the small rounded tile, then draw the D — the clean Xiaomi-like opening.
+tl.fromTo('#tile-outline',{strokeDashoffset:420,opacity:0},{strokeDashoffset:0,opacity:1,duration:1.12,ease:'power2.inOut'},.42)
+.to('#tile-fill',{opacity:1,duration:.28,ease:'sine.out'},1.35)
+.fromTo('#letter',{strokeDashoffset:205,opacity:0},{strokeDashoffset:0,opacity:1,duration:.78,ease:'power2.inOut'},1.52)
+.fromTo('#icon',{scale:.96,filter:'drop-shadow(0 0 0px #8dbbff00)'},{scale:1,filter:'drop-shadow(0 0 14px #8dbbff30)',duration:.48,ease:'sine.out'},2.2)
+// A ring of blue light points blooms from behind the logo and begins a smooth, continuous orbit.
+.fromTo('#orbits',{opacity:0,scale:.55,rotate:-42},{opacity:1,scale:1,rotate:0,duration:.88,ease:'expo.out'},2.34)
+.fromTo('#orbit-glow',{opacity:0,scale:.55},{opacity:1,scale:1,duration:1.15,ease:'sine.out'},2.42)
+.to('#outer-dots',{rotate:720,duration:3.75,ease:'linear'},2.58)
+.to('#inner-dots',{rotate:-540,duration:3.75,ease:'linear'},2.58)
+.to('#orbits',{rotate:360,duration:3.75,ease:'linear'},2.58)
+.fromTo('#wordmark',{opacity:0,y:9,filter:'blur(4px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.72,ease:'expo.out'},3.12)
+.fromTo('#reflection',{left:'-55%',opacity:0},{left:'125%',opacity:1,duration:.8,ease:'sine.inOut'},3.55)
+.to('#reflection',{opacity:0,duration:.16,ease:'sine.out'},4.35)
+// Keep the orbit moving through the final brand hold; fade out cleanly at the end.
+.to('#orbit-glow',{opacity:.58,scale:1.04,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:1},4.35)
+.to('#icon',{scale:1.018,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:1},4.35)
+.to('#wordmark',{opacity:0,duration:.32,ease:'sine.in'},7.02)
+.to('#orbits',{opacity:0,duration:.32,ease:'sine.in'},7.02)
+.to('#icon',{opacity:0,duration:.32,ease:'sine.in'},7.02)
+.to('#orbit-glow',{opacity:0,duration:.32,ease:'sine.in'},7.02);
 </script>
 </body>
 </html>

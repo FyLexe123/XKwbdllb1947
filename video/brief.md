@@ -1,22 +1,24 @@
-# DIEMON TV — Minimal Black Boot
+# DIEMON TV — Black Screen / Visible Light Reveal
 
-A minimal television boot ident, based on the user's selected Samsung-style reference direction.
+A simple centered broadcast boot that keeps the user's requested Samsung-like visual language, but makes the logo effects unmistakable.
 
 ## Visual direction
-- Pure black full-frame background (#000000).
-- One centered deep-blue horizontal oval with the white DIEMON TV wordmark.
-- The wordmark uses a bold, subtly italic all-caps treatment.
-- Short scale/fade entrance, a single restrained specular sweep, then a clean hold.
-- No stars, portals, rings, particles, grids, extra text, taglines or interface elements.
+- Pure black full-frame background. No starfield, portal, grid, extra text or decorative scenery.
+- One centered deep-blue oval and bold white DIEMON TV wordmark.
+- A visible blue-white reflection travels around the oval edge.
+- A broad blue/white beam sweeps across the badge, followed by a stronger horizontal/vertical optical glint and restrained screen bloom.
+- A second, softer reflection pass crosses the badge during the end hold.
+- Keep the effects attached to the logo; preserve clean black negative space.
 
 ## Sound
-- Original DIEMON TV sonic sting, rendered as a local WAV asset.
-- A restrained reversed-air opening, soft low-frequency arrival and two bright electronic notes.
-- Sound lands with the badge reveal and fades naturally before the visual end hold.
-- No third-party music or sampled brand sound.
+- Original DIEMON TV sonic sting in `diemon-tv-sting.wav`.
+- Soft reversed-air rise, low-frequency arrival and two bright electronic notes.
+- Logo impact, bright lens flare and sonic accent are synchronized.
+- Audio is embedded in the MP4 render by Givemotion.
 
 ## Delivery
 - 1920×1080
-- 60 fps default (workflow supports 24 / 25 / 30 / 60)
+- 60 fps
 - 5.4 seconds
-- MP4, Givemotion 0.1.9
+- Givemotion 0.1.9
+- MP4 with audio

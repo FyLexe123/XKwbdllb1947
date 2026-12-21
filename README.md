@@ -1,12 +1,12 @@
-# DIEMON TV — Minimal Boot
+# DIEMON TV — Drawn Premium Boot
 
-Xiaomi / HyperOS-inspired minimal startup ident based on the user's uploaded visual reference: pure black screen, a small original D monogram, a blue dotted loading orbit, DIEMON TV wordmark and a restrained blue glow. Includes an original audio sting.
+A restrained black-screen startup ident. The small white rounded-square DIEMON D monogram is drawn in, filled, and completed by a single subtle reflection. DIEMON TV resolves below it. Includes an original premium electronic sonic sting.
 
 ## Render
-1. Actions → **Render DIEMON TV**.
-2. Select branch **feat/diemon-tv-xiaomi-style-boot**.
+1. GitHub Actions → **Render DIEMON TV**.
+2. Branch: `feat/diemon-tv-drawn-premium-boot`.
 3. Composition: `video/video.html`.
 4. Quality: **high**; FPS: **60**.
-5. Run workflow and download artifact `diemon-tv-minimal-boot`.
+5. Run workflow; download artifact `diemon-tv-minimal-boot`.
 
-Output: 1920×1080, 60 fps, 6.2 seconds, MP4 with sound.
+Output: 1920×1080, 60 fps, 5.8 seconds, MP4 with sound.

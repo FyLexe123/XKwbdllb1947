@@ -2,16 +2,14 @@
 
 ## Givemotion Studio — DIEMON TV
 
-A separate workspace for rendering Givemotion HTML compositions to MP4 with GitHub Actions. The current composition is a 10-second cinematic DIEMON TV boot animation.
+A dedicated Givemotion workspace for the DIEMON TV cinematic boot ident. The composition is a 12-second, 1920×1080 broadcast-style reveal with a dark atmospheric environment, orbital signal portal, chrome D/play insignia, cinematic impact, DIEMON TV wordmark and Turkish broadcast-ready end hold.
 
-### Run a render
-1. Open **Actions**.
-2. Select **Render video**.
-3. Tap **Run workflow**.
-4. Keep `video/video.html` as the composition path, choose quality and FPS, then start.
-5. When the run finishes, download the `givemotion-mp4` artifact from the run page.
-
-The composition is authored at 1920×1080, 30 fps, and 10 seconds. The supplied boot references are translated into a near-black screen, centered emblem, premium wordmark reveal, rotating signal rings and a final boot-progress hold.
+### Render DIEMON TV
+1. Open **Actions** → **Render video**.
+2. Select branch **feat/diemon-tv-cinematic-boot** in the **Run workflow** branch selector.
+3. Keep composition as `video/video.html`.
+4. Choose **high** quality and **30 fps**.
+5. Start the workflow. When it finishes, download the `diemon-tv-cinematic-boot` artifact from the run page.
 
 ### Optional local setup
 Requires Node.js 20+, FFmpeg and Chrome.
@@ -22,7 +20,7 @@ npx givemotion install
 npx givemotion doctor
 npx givemotion check video/video.html
 npx givemotion snapshot video/video.html
-npx givemotion render video/video.html -o out/diemon-tv-boot.mp4 --quality standard --fps 30
+npx givemotion render video/video.html -o out/diemon-tv-cinematic-boot.mp4 --quality high --fps 30
 ```
 
 ### Workflow safety

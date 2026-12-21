@@ -1,11 +1,13 @@
-# Smoke-test brief
+# DIEMON TV — Cinematic Boot Animation
 
-This is a small technical test composition to confirm the GitHub Actions render pipeline.
-It is not the final SON FREKANS film.
+A premium, dark-screen television startup ident inspired by the supplied Xiaomi and Samsung boot references.
 
 - Format: 16:9
 - Resolution: 1920×1080
 - Frame rate: 30 fps
-- Duration: 8 seconds
-- Look: dark, restrained, 2D motion-graphics signal pulse
-- Check: title entrance, signal-ring pulse and final-line legibility.
+- Duration: 10 seconds
+- Renderer: Givemotion HTML composition
+- Palette: near-black, ice white and electric blue
+- Sequence: subtle star field and horizon appear; concentric signal rings form; the DIEMON TV emblem resolves; the wordmark assembles with a cinematic character reveal; a light sweep crosses the frame; the boot progress completes and the final identity holds.
+- Sound: no audio track is authored in this composition.
+- Deliverable: MP4 rendered through the existing manual GitHub Actions workflow.

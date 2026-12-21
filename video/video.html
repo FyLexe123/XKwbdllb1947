@@ -1,92 +1,57 @@
 <!doctype html>
-<!--
-DIEMON TV — Xiaomi / HyperOS-inspired minimal startup.
-Pure black. Small original D monogram, a restrained blue dotted loading orbit,
-and the DIEMON TV wordmark. No portals, background graphics, large lens flares or slogans.
-The uploaded Xiaomi reference is a motion/style reference only; no Xiaomi logo assets are used.
--->
-<html lang="en" data-width="1920" data-height="1080" data-fps="60" data-duration="6.2" data-background="#000000">
+<!-- DIEMON TV — drawn monogram / premium startup -->
+<html lang="en" data-width="1920" data-height="1080" data-fps="60" data-duration="5.8" data-background="#000000">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DIEMON TV — Minimal HyperOS-inspired Boot</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIEMON TV — Drawn Premium Boot</title>
 <style>
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}
 .screen{position:absolute;inset:0;display:grid;place-items:center;background:#000;overflow:hidden}
-.stack{position:relative;width:500px;height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.mark{
- position:absolute;top:68px;width:100px;height:100px;border-radius:27px;
- display:grid;place-items:center;background:#f7f8fa;color:#080a0e;
- font-size:67px;font-weight:800;letter-spacing:-.1em;padding-right:5px;
- opacity:0;transform:scale(.72);box-shadow:0 0 0 1px #ffffff16,0 0 28px #6aaaff22;
-}
-.mark span{font-size:66px;font-weight:900;line-height:1;transform:translateY(-3px)}
-.orbit{
- position:absolute;top:20px;width:196px;height:196px;border-radius:50%;
- opacity:0;transform:scale(.76);filter:drop-shadow(0 0 12px #126bff44);
-}
-.dot{
- position:absolute;left:calc(50% - 6px);top:calc(50% - 6px);
- width:12px;height:12px;border-radius:50%;
- background:#1675f9;
- box-shadow:0 0 9px #1675f977;
-}
-.dot:nth-child(1){transform:rotate(0deg) translateY(-88px);opacity:1}
-.dot:nth-child(2){transform:rotate(30deg) translateY(-88px);opacity:.92}
-.dot:nth-child(3){transform:rotate(60deg) translateY(-88px);opacity:.84}
-.dot:nth-child(4){transform:rotate(90deg) translateY(-88px);opacity:.76}
-.dot:nth-child(5){transform:rotate(120deg) translateY(-88px);opacity:.68}
-.dot:nth-child(6){transform:rotate(150deg) translateY(-88px);opacity:.60}
-.dot:nth-child(7){transform:rotate(180deg) translateY(-88px);opacity:.52}
-.dot:nth-child(8){transform:rotate(210deg) translateY(-88px);opacity:.44}
-.dot:nth-child(9){transform:rotate(240deg) translateY(-88px);opacity:.36}
-.dot:nth-child(10){transform:rotate(270deg) translateY(-88px);opacity:.28}
-.dot:nth-child(11){transform:rotate(300deg) translateY(-88px);opacity:.20}
-.dot:nth-child(12){transform:rotate(330deg) translateY(-88px);opacity:.14}
-.word{
- position:absolute;top:250px;margin:0;white-space:nowrap;
- font-size:54px;line-height:1;font-weight:600;letter-spacing:.19em;
- color:#f5f7fb;opacity:0;transform:translateY(12px);
- text-shadow:0 0 22px #398bff22;
-}
-.word .tv{color:#267cf2}
-.halo{
- position:absolute;top:40px;width:270px;height:240px;border-radius:50%;
- background:radial-gradient(ellipse,#1768d91a 0%,#0b4da00b 42%,transparent 72%);
- filter:blur(22px);opacity:0;pointer-events:none;
-}
+.lockup{position:relative;width:320px;height:270px;display:flex;align-items:center;flex-direction:column;justify-content:center}
+.softlight{position:absolute;top:20px;width:230px;height:210px;border-radius:50%;background:radial-gradient(ellipse,#dbeaff24 0%,#3779c910 42%,transparent 72%);filter:blur(22px);opacity:0}
+.icon{position:relative;width:112px;height:112px;filter:drop-shadow(0 0 0 #8dbbff00)}
+.icon svg{width:100%;height:100%;overflow:visible}
+.tile-fill{fill:#f6f7f9;opacity:0}
+.tile-outline{fill:none;stroke:#f6f7f9;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420}
+.letter{fill:none;stroke:#05070a;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:205;stroke-dashoffset:205}
+.wordmark{margin:25px 0 0 0;font-size:24px;font-weight:600;letter-spacing:.31em;line-height:1;color:#f1f3f7;opacity:0;transform:translateY(8px);white-space:nowrap;text-shadow:0 0 18px #9bbfff18}
+.wordmark .tv{color:#9cbfff}
+.reflection{position:absolute;top:0;left:-70%;width:28%;height:112px;opacity:0;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff24 35%,#fff 50%,#d9eaff44 65%,transparent);filter:blur(5px);pointer-events:none}
 </style>
 </head>
 <body>
 <main class="screen" id="screen">
- <div class="stack" id="stack">
-  <div class="halo" id="halo"></div>
-  <div class="mark" id="mark"><span>D</span></div>
-  <div class="orbit" id="orbit">
-   <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
-   <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
-   <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+ <div class="lockup">
+  <div class="softlight" id="softlight"></div>
+  <div class="icon" id="icon">
+   <svg viewBox="0 0 112 112" aria-label="DIEMON TV D monogram">
+    <path class="tile-outline" id="tile-outline" d="M34 3H78Q109 3 109 34V78Q109 109 78 109H34Q3 109 3 78V34Q3 3 34 3Z"/>
+    <path class="tile-fill" id="tile-fill" d="M34 3H78Q109 3 109 34V78Q109 109 78 109H34Q3 109 3 78V34Q3 3 34 3Z"/>
+    <path class="letter" id="letter" d="M38 30V82 M39 31H56C73 31 83 41 83 56S73 81 56 81H39"/>
+   </svg>
+   <div class="reflection" id="reflection"></div>
   </div>
-  <h1 class="word" id="word">DIEMON <span class="tv">TV</span></h1>
+  <h1 class="wordmark" id="wordmark">DIEMON <span class="tv">TV</span></h1>
  </div>
 </main>
-<audio id="sonic" src="diemon-tv-sting.wav" data-start="0.15" data-duration="2.85" data-volume="0.9"></audio>
+<audio id="sonic" src="diemon-tv-sting.wav" data-start="0.15" data-duration="3.4" data-volume="0.92"></audio>
 <script>
- const tl=gm.timeline('#screen');
- tl.fromTo('#mark',
-   {opacity:0,scale:.72,filter:'blur(5px)'},
-   {opacity:1,scale:1,filter:'blur(0px)',duration:.78,ease:'expo.out'},.48)
- .to('#mark',{opacity:0,scale:.82,filter:'blur(3px)',duration:.42,ease:'sine.inOut'},1.92)
- .fromTo('#halo',{opacity:0,scale:.7},{opacity:1,scale:1,duration:1.1,ease:'sine.out'},2.05)
- .fromTo('#orbit',{opacity:0,scale:.76,rotate:-35},{opacity:1,scale:1,rotate:0,duration:.68,ease:'back.out(1.35)'},2.16)
- .to('#orbit',{rotate:360,duration:2.5,ease:'linear'},2.55)
- .fromTo('#word',{opacity:0,y:12,filter:'blur(4px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.7,ease:'expo.out'},3.12)
- .to('#orbit',{scale:1.035,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:1},4.1)
- .to('#halo',{opacity:.55,scale:1.08,duration:1.4,ease:'sine.inOut',yoyo:true,repeat:1},4.1)
- .to('#word',{opacity:0,duration:.38,ease:'sine.in'},5.82)
- .to('#orbit',{opacity:0,duration:.38,ease:'sine.in'},5.82)
- .to('#halo',{opacity:0,duration:.38,ease:'sine.in'},5.82);
+const tl=gm.timeline('#screen');
+// One deliberate, precise line draw: rounded tile first, then the D monogram.
+tl.fromTo('#tile-outline',{strokeDashoffset:420,opacity:0},{strokeDashoffset:0,opacity:1,duration:1.18,ease:'power2.inOut'},.48)
+.to('#tile-fill',{opacity:1,duration:.32,ease:'sine.out'},1.42)
+.fromTo('#letter',{strokeDashoffset:205,opacity:0},{strokeDashoffset:0,opacity:1,duration:.82,ease:'power2.inOut'},1.58)
+.fromTo('#softlight',{opacity:0,scale:.7},{opacity:1,scale:1,duration:1.05,ease:'sine.out'},1.48)
+.fromTo('#icon',{scale:.96,filter:'drop-shadow(0 0 0px #8dbbff00)'},{scale:1,filter:'drop-shadow(0 0 16px #8dbbff30)',duration:.62,ease:'sine.out'},2.28)
+.fromTo('#wordmark',{opacity:0,y:8,filter:'blur(3px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.72,ease:'expo.out'},2.55)
+.fromTo('#reflection',{left:'-45%',opacity:0},{left:'120%',opacity:1,duration:.92,ease:'sine.inOut'},3.05)
+.to('#reflection',{opacity:0,duration:.18,ease:'sine.out'},3.86)
+.to('#softlight',{opacity:.5,scale:1.04,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:1},3.72)
+.to('#icon',{scale:1.012,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:1},3.72)
+.to('#wordmark',{opacity:0,duration:.38,ease:'sine.in'},5.36)
+.to('#icon',{opacity:0,duration:.38,ease:'sine.in'},5.36)
+.to('#softlight',{opacity:0,duration:.38,ease:'sine.in'},5.36);
 </script>
 </body>
 </html>

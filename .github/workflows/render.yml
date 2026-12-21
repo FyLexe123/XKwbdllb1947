@@ -1,17 +1,17 @@
-name: Render video
+name: Render DIEMON TV
 
 on:
   workflow_dispatch:
     inputs:
       composition:
-        description: "Path to the Givemotion HTML composition"
+        description: "Givemotion HTML composition"
         required: true
         default: "video/video.html"
         type: string
       quality:
         description: "Render quality"
         required: true
-        default: "standard"
+        default: "high"
         type: choice
         options: [draft, standard, high]
       fps:
@@ -25,12 +25,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: givemotion-render-${{ github.ref }}
+  group: diemon-tv-render-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   render:
-    name: Render MP4
+    name: Render DIEMON TV MP4
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -64,8 +64,6 @@ jobs:
       - name: Validate composition
         env:
           COMPOSITION: ${{ inputs.composition }}
-          # GitHub-hosted Ubuntu runners restrict unprivileged user namespaces.
-          # Givemotion supports this explicit CI workaround for its headless Chrome.
           GIVEMOTION_NO_SANDBOX: "1"
         run: |
           test -f "$COMPOSITION" || { echo "::error::Composition not found: $COMPOSITION"; exit 1; }
@@ -83,15 +81,15 @@ jobs:
           GIVEMOTION_NO_SANDBOX: "1"
         run: |
           mkdir -p out
-          npx givemotion render "$COMPOSITION" -o out/video.mp4 --quality "$QUALITY" --fps "$FPS" --progress json
-          test -s out/video.mp4
+          npx givemotion render "$COMPOSITION" -o out/diemon-tv-cinematic-boot.mp4 --quality "$QUALITY" --fps "$FPS" --progress json
+          test -s out/diemon-tv-cinematic-boot.mp4
       - name: Upload MP4 and review files
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: givemotion-mp4
+          name: diemon-tv-cinematic-boot
           path: |
-            out/video.mp4
+            out/diemon-tv-cinematic-boot.mp4
             snapshots/**
             review/**
           if-no-files-found: warn

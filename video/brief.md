@@ -1,24 +1,16 @@
-# DIEMON TV — Black Screen / Visible Light Reveal
+# DIEMON TV — Xiaomi / HyperOS-inspired minimal boot
 
-A simple centered broadcast boot that keeps the user's requested Samsung-like visual language, but makes the logo effects unmistakable.
-
-## Visual direction
-- Pure black full-frame background. No starfield, portal, grid, extra text or decorative scenery.
-- One centered deep-blue oval and bold white DIEMON TV wordmark.
-- A visible blue-white reflection travels around the oval edge.
-- A broad blue/white beam sweeps across the badge, followed by a stronger horizontal/vertical optical glint and restrained screen bloom.
-- A second, softer reflection pass crosses the badge during the end hold.
-- Keep the effects attached to the logo; preserve clean black negative space.
+## Direction
+Use the uploaded Xiaomi boot GIF as a style reference, not as an asset:
+- pure black background
+- small, centered, original DIEMON D monogram appears first
+- the monogram softly dissolves into a restrained blue dotted circular loading animation
+- DIEMON TV wordmark resolves below the orbit, with TV in blue
+- subtle blue halo only around the central logo; no stars, portals, giant flares or extra captions
+- calm, precise timing and generous black negative space
 
 ## Sound
-- Original DIEMON TV sonic sting in `diemon-tv-sting.wav`.
-- Soft reversed-air rise, low-frequency arrival and two bright electronic notes.
-- Logo impact, bright lens flare and sonic accent are synchronized.
-- Audio is embedded in the MP4 render by Givemotion.
+Original DIEMON TV sonic identity in `diemon-tv-sting.wav`: soft airy rise, warm low arrival, delicate glassy electronic notes and a short clean tail. No third-party music or Xiaomi audio.
 
-## Delivery
-- 1920×1080
-- 60 fps
-- 5.4 seconds
-- Givemotion 0.1.9
-- MP4 with audio
+## Render
+1920×1080, 60 fps, 6.2 seconds, high quality, MP4 with audio.

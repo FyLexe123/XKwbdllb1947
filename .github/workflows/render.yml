@@ -17,7 +17,7 @@ on:
       fps:
         description: "Output frame rate"
         required: true
-        default: "30"
+        default: "60"
         type: choice
         options: ["24", "25", "30", "60"]
 
@@ -46,7 +46,7 @@ jobs:
             --output "$ARCHIVE"
           tar -xzf "$ARCHIVE" --strip-components=1 -C "$GITHUB_WORKSPACE"
           test -f "$GITHUB_WORKSPACE/video/video.html"
-          echo "Source archive extracted successfully."
+          test -s "$GITHUB_WORKSPACE/video/diemon-tv-sting.wav"
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
@@ -73,7 +73,7 @@ jobs:
           COMPOSITION: ${{ inputs.composition }}
           GIVEMOTION_NO_SANDBOX: "1"
         run: npx givemotion snapshot "$COMPOSITION"
-      - name: Render MP4
+      - name: Render MP4 with sound
         env:
           COMPOSITION: ${{ inputs.composition }}
           QUALITY: ${{ inputs.quality }}
@@ -81,15 +81,15 @@ jobs:
           GIVEMOTION_NO_SANDBOX: "1"
         run: |
           mkdir -p out
-          npx givemotion render "$COMPOSITION" -o out/diemon-tv-cinematic-boot.mp4 --quality "$QUALITY" --fps "$FPS" --progress json
-          test -s out/diemon-tv-cinematic-boot.mp4
+          npx givemotion render "$COMPOSITION" -o out/diemon-tv-minimal-boot.mp4 --quality "$QUALITY" --fps "$FPS" --progress json
+          test -s out/diemon-tv-minimal-boot.mp4
       - name: Upload MP4 and review files
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: diemon-tv-cinematic-boot
+          name: diemon-tv-minimal-boot
           path: |
-            out/diemon-tv-cinematic-boot.mp4
+            out/diemon-tv-minimal-boot.mp4
             snapshots/**
             review/**
           if-no-files-found: warn

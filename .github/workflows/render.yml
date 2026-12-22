@@ -1,13 +1,8 @@
-name: Render DIEMON TV
+name: Render Video
 
 on:
   workflow_dispatch:
     inputs:
-      composition:
-        description: "Givemotion HTML composition"
-        required: true
-        default: "video/video.html"
-        type: string
       quality:
         description: "Render quality"
         required: true
@@ -17,7 +12,7 @@ on:
       fps:
         description: "Output frame rate"
         required: true
-        default: "60"
+        default: "30"
         type: choice
         options: ["24", "25", "30", "60"]
 
@@ -25,12 +20,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: diemon-tv-render-${{ github.ref }}
+  group: wireless-video-render-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   render:
-    name: Render DIEMON TV MP4
+    name: Render wireless technology video
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -40,57 +35,56 @@ jobs:
           REF_NAME: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          ARCHIVE="$RUNNER_TEMP/source.tar.gz"
-          curl --fail --location --retry 3 \
-            "https://api.github.com/repos/$REPOSITORY/tarball/$REF_NAME" \
-            --output "$ARCHIVE"
-          tar -xzf "$ARCHIVE" --strip-components=1 -C "$GITHUB_WORKSPACE"
-          test -f "$GITHUB_WORKSPACE/video/video.html"
-          test -s "$GITHUB_WORKSPACE/video/diemon-tv-sting.wav"
+          curl --fail --location --retry 3 "https://api.github.com/repos/$REPOSITORY/tarball/$REF_NAME" -o "$RUNNER_TEMP/source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/source.tar.gz" --strip-components=1 -C "$GITHUB_WORKSPACE"
+          test -s video/video.html
+          test -s video/narration.txt
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install FFmpeg
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install render dependencies
         run: |
           sudo apt-get update
           sudo apt-get install --yes ffmpeg
-          ffmpeg -version | head -n 1
-      - name: Install Givemotion
-        run: |
           npm install --no-save givemotion@0.1.9
           npx givemotion install
           npx givemotion doctor
+          python -m pip install --upgrade pip edge-tts
+      - name: Generate Turkish narration
+        run: |
+          edge-tts --voice tr-TR-AhmetNeural --rate="+3%" --text "$(cat video/narration.txt)" --write-media video/narration.mp3
+          test -s video/narration.mp3
       - name: Validate composition
         env:
-          COMPOSITION: ${{ inputs.composition }}
           GIVEMOTION_NO_SANDBOX: "1"
-        run: |
-          test -f "$COMPOSITION" || { echo "::error::Composition not found: $COMPOSITION"; exit 1; }
-          npx givemotion check "$COMPOSITION"
+        run: npx givemotion check video/video.html
       - name: Create frame review snapshot
         env:
-          COMPOSITION: ${{ inputs.composition }}
           GIVEMOTION_NO_SANDBOX: "1"
-        run: npx givemotion snapshot "$COMPOSITION"
-      - name: Render MP4 with sound
+        run: npx givemotion snapshot video/video.html
+      - name: Render MP4
         env:
-          COMPOSITION: ${{ inputs.composition }}
           QUALITY: ${{ inputs.quality }}
           FPS: ${{ inputs.fps }}
           GIVEMOTION_NO_SANDBOX: "1"
         run: |
           mkdir -p out
-          npx givemotion render "$COMPOSITION" -o out/diemon-tv-minimal-boot.mp4 --quality "$QUALITY" --fps "$FPS" --progress json
-          test -s out/diemon-tv-minimal-boot.mp4
+          npx givemotion render video/video.html -o out/kablosuz-teknoloji.mp4 --quality "$QUALITY" --fps "$FPS" --progress json
+          test -s out/kablosuz-teknoloji.mp4
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 out/kablosuz-teknoloji.mp4
       - name: Upload MP4 and review files
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: diemon-tv-minimal-boot
+          name: kablosuz-teknoloji-60s
           path: |
-            out/diemon-tv-minimal-boot.mp4
+            out/kablosuz-teknoloji.mp4
             snapshots/**
             review/**
           if-no-files-found: warn
-          retention-days: 3
+          retention-days: 7

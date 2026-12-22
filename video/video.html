@@ -1,57 +1,61 @@
 <!doctype html>
-<!-- DIEMON TV — drawn monogram / premium startup -->
-<html lang="en" data-width="1920" data-height="1080" data-fps="60" data-duration="5.8" data-background="#000000">
+<html lang="tr" data-width="1920" data-height="1080" data-fps="30" data-duration="60" data-background="#07111f">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIEMON TV — Drawn Premium Boot</title>
+<title>Kablosuz Teknoloji Nasıl Çalışır?</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}
-.screen{position:absolute;inset:0;display:grid;place-items:center;background:#000;overflow:hidden}
-.lockup{position:relative;width:320px;height:270px;display:flex;align-items:center;flex-direction:column;justify-content:center}
-.softlight{position:absolute;top:20px;width:230px;height:210px;border-radius:50%;background:radial-gradient(ellipse,#dbeaff24 0%,#3779c910 42%,transparent 72%);filter:blur(22px);opacity:0}
-.icon{position:relative;width:112px;height:112px;filter:drop-shadow(0 0 0 #8dbbff00)}
-.icon svg{width:100%;height:100%;overflow:visible}
-.tile-fill{fill:#f6f7f9;opacity:0}
-.tile-outline{fill:none;stroke:#f6f7f9;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420}
-.letter{fill:none;stroke:#05070a;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:205;stroke-dashoffset:205}
-.wordmark{margin:25px 0 0 0;font-size:24px;font-weight:600;letter-spacing:.31em;line-height:1;color:#f1f3f7;opacity:0;transform:translateY(8px);white-space:nowrap;text-shadow:0 0 18px #9bbfff18}
-.wordmark .tv{color:#9cbfff}
-.reflection{position:absolute;top:0;left:-70%;width:28%;height:112px;opacity:0;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff24 35%,#fff 50%,#d9eaff44 65%,transparent);filter:blur(5px);pointer-events:none}
-</style>
-</head>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07111f;color:#f4f8ff;font-family:Arial,Helvetica,sans-serif}
+:root{--cyan:#55d9ff;--blue:#638bff;--muted:#91a8c4;--panel:#10233a}
+.stage{position:absolute;inset:0;padding:92px 132px;background:radial-gradient(ellipse at 78% 22%,#15385a 0%,transparent 42%),linear-gradient(135deg,#07111f,#0a192b 65%,#07111f)}
+.grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(#8bb8e522 1px,transparent 1px),linear-gradient(90deg,#8bb8e522 1px,transparent 1px);background-size:64px 64px}
+.top{position:absolute;top:56px;left:132px;right:132px;display:flex;justify-content:space-between;align-items:center;color:#8ca6c4;font-size:20px;letter-spacing:.16em;text-transform:uppercase}
+.pill{border:1px solid #55d9ff55;border-radius:30px;padding:12px 20px;color:#80e5ff;font-size:17px;letter-spacing:.1em}
+h1{font-size:76px;line-height:1.04;letter-spacing:-.045em;margin:0 0 24px;max-width:1050px}h2{font-size:58px;line-height:1.08;letter-spacing:-.035em;margin:0 0 22px;max-width:940px}
+p{font-size:29px;line-height:1.45;color:#b4c6dc;max-width:800px;margin:0}
+.accent{color:var(--cyan)}.eyebrow{font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#77dfff;margin-bottom:22px}
+.hero{position:absolute;right:145px;top:225px;width:550px;height:550px}
+.device{position:absolute;left:160px;top:135px;width:230px;height:320px;border:3px solid #91b9d9;border-radius:36px;background:linear-gradient(145deg,#142b43,#091827);box-shadow:0 30px 90px #0008}
+.device:before{content:"";position:absolute;left:18px;right:18px;top:22px;bottom:28px;border-radius:22px;background:linear-gradient(145deg,#173d5c,#0b1d30)}
+.device:after{content:"";position:absolute;left:96px;bottom:12px;width:38px;height:5px;border-radius:9px;background:#91b9d9}
+.signal{position:absolute;left:50%;top:50%;border:3px solid var(--cyan);border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;transform:translate(-50%,-50%) rotate(45deg);filter:drop-shadow(0 0 12px #55d9ff)}
+.s1{width:370px;height:370px}.s2{width:500px;height:500px;opacity:.6}.s3{width:630px;height:630px;opacity:.28}
+.node{position:absolute;width:18px;height:18px;border-radius:50%;background:#75e5ff;box-shadow:0 0 25px #55d9ff;left:50%;top:50%}
+.diagram{position:absolute;right:150px;top:230px;width:700px;height:590px}
+.router{position:absolute;left:30px;top:210px;width:180px;height:120px;border:2px solid #5a9bd2;border-radius:20px;background:#112d48;display:grid;place-items:center;color:#a8dfff;font-size:24px}
+.antenna{position:absolute;left:85px;top:130px;width:5px;height:95px;background:#72ddff;border-radius:8px;transform:rotate(-18deg)}
+.wave{position:absolute;left:190px;top:170px;width:120px;height:180px;border:3px solid #55d9ff;border-left:0;border-top-color:transparent;border-bottom-color:transparent;border-radius:50%;filter:drop-shadow(0 0 10px #55d9ff)}
+.w2{left:250px;width:180px;opacity:.7}.w3{left:330px;width:240px;opacity:.42}
+.receiver{position:absolute;right:10px;top:180px;width:155px;height:230px;border:3px solid #91b9d9;border-radius:25px;background:#10243a;display:grid;place-items:center;color:#a8dfff;font-size:22px}
+.bits{position:absolute;right:120px;bottom:15px;display:flex;gap:12px;font: bold 34px monospace;color:#6ce1ff}
+.bit{border:1px solid #55d9ff55;background:#102d45;padding:12px 17px;border-radius:10px}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}.scene.active{opacity:1;visibility:visible}
+.footer{position:absolute;left:132px;bottom:55px;color:#66809e;font-size:17px;letter-spacing:.12em}
+.big-number{font-size:150px;font-weight:700;color:#55d9ff;letter-spacing:-.07em;line-height:1}
+.chip{display:inline-block;border:1px solid #55d9ff55;border-radius:16px;padding:18px 24px;background:#0d2940;color:#9ceaff;font-size:24px;margin:10px 12px 0 0}
+</style></head>
 <body>
-<main class="screen" id="screen">
- <div class="lockup">
-  <div class="softlight" id="softlight"></div>
-  <div class="icon" id="icon">
-   <svg viewBox="0 0 112 112" aria-label="DIEMON TV D monogram">
-    <path class="tile-outline" id="tile-outline" d="M34 3H78Q109 3 109 34V78Q109 109 78 109H34Q3 109 3 78V34Q3 3 34 3Z"/>
-    <path class="tile-fill" id="tile-fill" d="M34 3H78Q109 3 109 34V78Q109 109 78 109H34Q3 109 3 78V34Q3 3 34 3Z"/>
-    <path class="letter" id="letter" d="M38 30V82 M39 31H56C73 31 83 41 83 56S73 81 56 81H39"/>
-   </svg>
-   <div class="reflection" id="reflection"></div>
-  </div>
-  <h1 class="wordmark" id="wordmark">DIEMON <span class="tv">TV</span></h1>
- </div>
-</main>
-<audio id="sonic" src="diemon-tv-sting.wav" data-start="0.15" data-duration="3.4" data-volume="0.92"></audio>
+<div class="stage"><div class="grid"></div><div class="top"><span>KAFA YATTIKÇA · BİLİM & TEKNOLOJİ</span><span class="pill">60 SANİYEDE</span></div>
+<section class="scene" id="s0"><div class="eyebrow" style="position:absolute;left:132px;top:270px">GÖRÜNMEYENİ ANLAMAK</div><h1 style="position:absolute;left:132px;top:325px">Kablosuz teknoloji<br><span class="accent">nasıl çalışır?</span></h1><p style="position:absolute;left:136px;top:520px">Bilgi, havada yolculuk edebilir mi?</p><div class="hero"><div class="signal s1"></div><div class="signal s2"></div><div class="signal s3"></div><div class="device"></div><div class="node"></div></div></section>
+<section class="scene" id="s1"><div class="eyebrow" style="position:absolute;left:132px;top:210px">01 / VERİYİ HAZIRLA</div><h2 style="position:absolute;left:132px;top:270px">Her şey <span class="accent">bitlerle</span> başlar.</h2><p style="position:absolute;left:136px;top:390px">Fotoğraf, ses ve mesajlar önce dijital bilgiye dönüştürülür: sıfırlar ve birler.</p><div class="bits" style="right:200px;top:520px;bottom:auto"><span class="bit">1</span><span class="bit">0</span><span class="bit">1</span><span class="bit">1</span><span class="bit">0</span><span class="bit">0</span><span class="bit">1</span><span class="bit">0</span></div><div style="position:absolute;right:230px;top:690px;color:#7f9bb8;font-size:22px">DİJİTAL VERİ AKIŞI</div></section>
+<section class="scene" id="s2"><div class="eyebrow" style="position:absolute;left:132px;top:210px">02 / SİNYALE DÖNÜŞTÜR</div><h2 style="position:absolute;left:132px;top:270px">Bitler, radyo dalgalarına<br><span class="accent">kodlanır.</span></h2><p style="position:absolute;left:136px;top:435px">Verici devre, bilgiyi antenin yayabileceği bir radyo sinyaline dönüştürür.</p><div class="diagram"><div class="router">VERİCİ</div><div class="antenna"></div><div class="wave"></div><div class="wave w2"></div><div class="wave w3"></div><div class="bits"><span class="bit">1</span><span class="bit">0</span><span class="bit">1</span></div></div></section>
+<section class="scene" id="s3"><div class="eyebrow" style="position:absolute;left:132px;top:210px">03 / HAVADA YOLCULUK</div><h2 style="position:absolute;left:132px;top:270px">Anten, görünmeyen<br><span class="accent">dalgalar yayar.</span></h2><p style="position:absolute;left:136px;top:435px">Elektromanyetik dalgalar çevreye yayılır ve ışık hızına yakın ilerler.</p><div class="hero" style="right:170px;top:235px"><div class="signal s1"></div><div class="signal s2"></div><div class="signal s3"></div><div class="device" style="left:160px;top:135px"></div><div class="node"></div></div><div class="pill" style="position:absolute;left:136px;top:650px">RADYO FREKANSI · ELEKTROMANYETİK DALGA</div></section>
+<section class="scene" id="s4"><div class="eyebrow" style="position:absolute;left:132px;top:210px">04 / ALICI SİNYALİ YAKALAR</div><h2 style="position:absolute;left:132px;top:270px">Dalga yeniden<br><span class="accent">dijital veriye dönüşür.</span></h2><p style="position:absolute;left:136px;top:435px">Alıcı anten sinyali yakalar. Devreler onu çözer ve bitleri yeniden oluşturur.</p><div class="diagram"><div class="router">VERİCİ</div><div class="wave"></div><div class="wave w2"></div><div class="wave w3"></div><div class="receiver">ALICI</div><div class="bits"><span class="bit">1</span><span class="bit">0</span><span class="bit">1</span></div></div></section>
+<section class="scene" id="s5"><div class="eyebrow" style="position:absolute;left:132px;top:210px">05 / NEDEN BAZEN ZAYIFLAR?</div><h2 style="position:absolute;left:132px;top:270px">Mesafe ve engeller<br><span class="accent">sinyali etkiler.</span></h2><p style="position:absolute;left:136px;top:435px">Uzaklık, duvarlar, metal yüzeyler ve diğer radyo kaynakları bağlantıyı zayıflatabilir.</p><div style="position:absolute;right:190px;top:300px;width:520px;height:360px"><div class="signal s1" style="left:30%;top:50%;width:230px;height:230px"></div><div style="position:absolute;left:48%;top:0;width:34px;height:360px;background:linear-gradient(90deg,#536b83,#a8c2d9,#435b73);border-radius:8px;box-shadow:0 15px 35px #0008"></div><div class="pill" style="position:absolute;left:0;bottom:0">DUVAR = ZAYIFLAMA</div></div></section>
+<section class="scene" id="s6"><div class="eyebrow" style="position:absolute;left:132px;top:210px">AYNI TEMEL FİKİR, FARKLI STANDARTLAR</div><h2 style="position:absolute;left:132px;top:270px">Wi-Fi, Bluetooth,<br><span class="accent">5G…</span></h2><p style="position:absolute;left:136px;top:435px">Hepsi radyo dalgalarını kullanır; frekansları, protokolleri ve güç seviyeleri farklıdır.</p><div style="position:absolute;left:136px;top:600px"><span class="chip">WI-FI</span><span class="chip">BLUETOOTH</span><span class="chip">5G</span></div></section>
+<section class="scene" id="s7"><div class="eyebrow" style="position:absolute;left:132px;top:260px">ÖZET</div><h1 style="position:absolute;left:132px;top:320px">Bilgi kablosuz gider.<br><span class="accent">Dalgalar taşır, devreler çözer.</span></h1><p style="position:absolute;left:136px;top:560px">Görünmeyen radyo dalgaları, dijital dünyanın sessiz taşıyıcılarıdır.</p><div class="pill" style="position:absolute;left:136px;top:700px">DAHA FAZLASI İÇİN ABONE OLUP BİLDİRİMLERİ AÇMAYI UNUTMA!</div></section>
+<div class="footer">KABLOSUZ TEKNOLOJİ NASIL ÇALIŞIR? <span style="color:#55d9ff">/</span> KAFA YATTIKÇA</div>
+</div>
+<audio id="narration" src="narration.mp3" data-start="0" data-duration="60" data-volume="1"></audio>
 <script>
 const tl=gm.timeline('#screen');
-// One deliberate, precise line draw: rounded tile first, then the D monogram.
-tl.fromTo('#tile-outline',{strokeDashoffset:420,opacity:0},{strokeDashoffset:0,opacity:1,duration:1.18,ease:'power2.inOut'},.48)
-.to('#tile-fill',{opacity:1,duration:.32,ease:'sine.out'},1.42)
-.fromTo('#letter',{strokeDashoffset:205,opacity:0},{strokeDashoffset:0,opacity:1,duration:.82,ease:'power2.inOut'},1.58)
-.fromTo('#softlight',{opacity:0,scale:.7},{opacity:1,scale:1,duration:1.05,ease:'sine.out'},1.48)
-.fromTo('#icon',{scale:.96,filter:'drop-shadow(0 0 0px #8dbbff00)'},{scale:1,filter:'drop-shadow(0 0 16px #8dbbff30)',duration:.62,ease:'sine.out'},2.28)
-.fromTo('#wordmark',{opacity:0,y:8,filter:'blur(3px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.72,ease:'expo.out'},2.55)
-.fromTo('#reflection',{left:'-45%',opacity:0},{left:'120%',opacity:1,duration:.92,ease:'sine.inOut'},3.05)
-.to('#reflection',{opacity:0,duration:.18,ease:'sine.out'},3.86)
-.to('#softlight',{opacity:.5,scale:1.04,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:1},3.72)
-.to('#icon',{scale:1.012,duration:1.2,ease:'sine.inOut',yoyo:true,repeat:1},3.72)
-.to('#wordmark',{opacity:0,duration:.38,ease:'sine.in'},5.36)
-.to('#icon',{opacity:0,duration:.38,ease:'sine.in'},5.36)
-.to('#softlight',{opacity:0,duration:.38,ease:'sine.in'},5.36);
-</script>
-</body>
-</html>
+const scenes=['#s0','#s1','#s2','#s3','#s4','#s5','#s6','#s7'];
+const starts=[0,6,14,22,31,40,48,55];
+const ends=[6,14,22,31,40,48,55,60];
+scenes.forEach((sel,i)=>{
+ tl.to(sel,{opacity:1,visibility:'visible',duration:.55,ease:'sine.out'},starts[i]);
+ if(i>0) tl.to(scenes[i-1],{opacity:0,visibility:'hidden',duration:.45,ease:'sine.in'},starts[i]);
+});
+tl.fromTo('.hero .signal',{scale:.82,opacity:.25},{scale:1.12,opacity:.8,duration:2.2,ease:'sine.inOut',yoyo:true,repeat:-1},0);
+tl.fromTo('.bits .bit',{y:12,opacity:.45},{y:-12,opacity:1,duration:.65,ease:'sine.inOut',stagger:.12,yoyo:true,repeat:-1},7);
+tl.fromTo('.wave',{scaleX:.7,opacity:.15},{scaleX:1.25,opacity:.9,duration:1.15,ease:'sine.inOut',stagger:.2,yoyo:true,repeat:-1},14);
+</script></body></html>

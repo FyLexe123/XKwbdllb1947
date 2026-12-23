@@ -32,6 +32,9 @@ jobs:
     steps:
       - name: Check out the clean intro project
         uses: actions/checkout@v4
+        with:
+          # Fetch the advertised branch ref instead of the event's raw SHA.
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

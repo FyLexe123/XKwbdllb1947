@@ -1,124 +1,57 @@
 <!doctype html>
-<!-- DIEMON TV — Xiaomi-inspired drawn logo with a continuous orbiting light animation -->
-<html lang="en" data-width="1920" data-height="1080" data-fps="60" data-duration="7.4" data-background="#000000">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DIEMON TV — Orbiting Signature Boot</title>
+<!-- BEYOND THE PROMPT — 25-second ChatGPT intro. Premium editorial-tech, five rhythmic chapters. -->
+<html lang="tr" data-width="1920" data-height="1080" data-fps="30" data-duration="25" data-background="#080d17">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEYOND THE PROMPT — ChatGPT</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff;font-family:Arial,Helvetica,sans-serif}
-.screen{position:absolute;inset:0;display:grid;place-items:center;background:#000;overflow:hidden}
-.lockup{position:relative;width:440px;height:430px;display:flex;align-items:center;flex-direction:column;justify-content:center}
-.orbit-glow{position:absolute;left:50%;top:42%;width:410px;height:410px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#0d4caa16 0%,#07316b0d 42%,transparent 70%);filter:blur(20px);opacity:0}
-.orbits{position:absolute;left:50%;top:42%;width:360px;height:360px;transform:translate(-50%,-50%);opacity:0;filter:drop-shadow(0 0 9px #147aff60)}
-.orbits svg{width:100%;height:100%;overflow:visible}
-.orbit-guide{fill:none;stroke:#1c70d8;stroke-width:1;stroke-dasharray:2 10;opacity:.2}
-.outer-dots{transform-origin:180px 180px}
-.inner-dots{transform-origin:180px 180px}
-.comet{fill:none;stroke:url(#cometGrad);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:32 820;opacity:.95;filter:drop-shadow(0 0 5px #4b9dff)}
-.icon{position:absolute;left:50%;top:42%;width:108px;height:108px;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 0 0 #8dbbff00)}
-.icon svg{width:100%;height:100%;overflow:visible}
-.tile-fill{fill:#f6f7f9;opacity:0}
-.tile-outline{fill:none;stroke:#f6f7f9;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420}
-.letter{fill:none;stroke:#05070a;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:205;stroke-dashoffset:205}
-.wordmark{position:absolute;top:calc(42% + 222px);margin:0;font-size:25px;font-weight:600;letter-spacing:.31em;line-height:1;color:#f1f3f7;opacity:0;transform:translateY(9px);white-space:nowrap;text-shadow:0 0 20px #9bbfff22}
-.wordmark .tv{color:#398bff}
-.reflection{position:absolute;inset:0;left:-65%;width:32%;opacity:0;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffffff22 35%,#fff 50%,#d9eaff40 65%,transparent);filter:blur(5px);pointer-events:none}
-</style>
-</head>
-<body>
-<main class="screen" id="screen">
- <div class="lockup">
-  <div class="orbit-glow" id="orbit-glow"></div>
-  <div class="orbits" id="orbits">
-   <svg viewBox="0 0 360 360" aria-hidden="true">
-    <defs><linearGradient id="cometGrad"><stop offset="0" stop-color="#1474ed" stop-opacity="0"/><stop offset=".7" stop-color="#4c9cff"/><stop offset="1" stop-color="#d9edff"/></linearGradient></defs>
-    <circle class="orbit-guide" cx="180" cy="180" r="137"/>
-    <circle class="orbit-guide" cx="180" cy="180" r="111"/>
-    <g class="outer-dots" id="outer-dots"><circle cx="180.00" cy="43.00" r="4.1" fill="#2784ff" opacity="0.44"/>
-<circle cx="210.49" cy="46.43" r="4.1" fill="#2784ff" opacity="0.46"/>
-<circle cx="239.44" cy="56.57" r="4.1" fill="#2784ff" opacity="0.48"/>
-<circle cx="265.42" cy="72.89" r="4.1" fill="#2784ff" opacity="0.50"/>
-<circle cx="287.11" cy="94.58" r="4.1" fill="#2784ff" opacity="0.52"/>
-<circle cx="303.43" cy="120.56" r="4.1" fill="#2784ff" opacity="0.54"/>
-<circle cx="313.57" cy="149.51" r="4.1" fill="#2784ff" opacity="0.56"/>
-<circle cx="317.00" cy="180.00" r="4.1" fill="#2784ff" opacity="0.58"/>
-<circle cx="313.57" cy="210.49" r="4.1" fill="#2784ff" opacity="0.60"/>
-<circle cx="303.43" cy="239.44" r="4.1" fill="#2784ff" opacity="0.61"/>
-<circle cx="287.11" cy="265.42" r="4.1" fill="#2784ff" opacity="0.63"/>
-<circle cx="265.42" cy="287.11" r="4.1" fill="#2784ff" opacity="0.65"/>
-<circle cx="239.44" cy="303.43" r="4.1" fill="#2784ff" opacity="0.67"/>
-<circle cx="210.49" cy="313.57" r="4.1" fill="#2784ff" opacity="0.69"/>
-<circle cx="180.00" cy="317.00" r="4.1" fill="#2784ff" opacity="0.71"/>
-<circle cx="149.51" cy="313.57" r="4.1" fill="#2784ff" opacity="0.73"/>
-<circle cx="120.56" cy="303.43" r="4.1" fill="#2784ff" opacity="0.75"/>
-<circle cx="94.58" cy="287.11" r="4.1" fill="#2784ff" opacity="0.77"/>
-<circle cx="72.89" cy="265.42" r="4.1" fill="#2784ff" opacity="0.79"/>
-<circle cx="56.57" cy="239.44" r="4.1" fill="#2784ff" opacity="0.81"/>
-<circle cx="46.43" cy="210.49" r="4.1" fill="#2784ff" opacity="0.83"/>
-<circle cx="43.00" cy="180.00" r="4.1" fill="#2784ff" opacity="0.85"/>
-<circle cx="46.43" cy="149.51" r="4.1" fill="#2784ff" opacity="0.86"/>
-<circle cx="56.57" cy="120.56" r="4.1" fill="#2784ff" opacity="0.88"/>
-<circle cx="72.89" cy="94.58" r="4.1" fill="#2784ff" opacity="0.90"/>
-<circle cx="94.58" cy="72.89" r="4.1" fill="#2784ff" opacity="0.92"/>
-<circle cx="120.56" cy="56.57" r="4.1" fill="#2784ff" opacity="0.94"/>
-<circle cx="149.51" cy="46.43" r="4.1" fill="#2784ff" opacity="0.96"/><circle cx="180" cy="43" r="5.2" fill="#d9efff"/></g>
-    <g class="inner-dots" id="inner-dots"><circle cx="180.00" cy="69.00" r="2.7" fill="#2784ff" opacity="0.31"/>
-<circle cx="217.96" cy="75.69" r="2.7" fill="#2784ff" opacity="0.33"/>
-<circle cx="251.35" cy="94.97" r="2.7" fill="#2784ff" opacity="0.35"/>
-<circle cx="276.13" cy="124.50" r="2.7" fill="#2784ff" opacity="0.37"/>
-<circle cx="289.31" cy="160.73" r="2.7" fill="#2784ff" opacity="0.39"/>
-<circle cx="289.31" cy="199.27" r="2.7" fill="#2784ff" opacity="0.41"/>
-<circle cx="276.13" cy="235.50" r="2.7" fill="#2784ff" opacity="0.43"/>
-<circle cx="251.35" cy="265.03" r="2.7" fill="#2784ff" opacity="0.45"/>
-<circle cx="217.96" cy="284.31" r="2.7" fill="#2784ff" opacity="0.47"/>
-<circle cx="180.00" cy="291.00" r="2.7" fill="#2784ff" opacity="0.49"/>
-<circle cx="142.04" cy="284.31" r="2.7" fill="#2784ff" opacity="0.51"/>
-<circle cx="108.65" cy="265.03" r="2.7" fill="#2784ff" opacity="0.53"/>
-<circle cx="83.87" cy="235.50" r="2.7" fill="#2784ff" opacity="0.56"/>
-<circle cx="70.69" cy="199.27" r="2.7" fill="#2784ff" opacity="0.58"/>
-<circle cx="70.69" cy="160.73" r="2.7" fill="#2784ff" opacity="0.60"/>
-<circle cx="83.87" cy="124.50" r="2.7" fill="#2784ff" opacity="0.62"/>
-<circle cx="108.65" cy="94.97" r="2.7" fill="#2784ff" opacity="0.64"/>
-<circle cx="142.04" cy="75.69" r="2.7" fill="#2784ff" opacity="0.66"/><circle cx="180" cy="69" r="3.8" fill="#9bcaff"/></g>
-    <circle class="comet" cx="180" cy="180" r="137"/>
-   </svg>
-  </div>
-  <div class="icon" id="icon">
-   <svg viewBox="0 0 112 112" aria-label="DIEMON TV D monogram">
-    <path class="tile-outline" id="tile-outline" d="M34 3H78Q109 3 109 34V78Q109 109 78 109H34Q3 109 3 78V34Q3 3 34 3Z"/>
-    <path class="tile-fill" id="tile-fill" d="M34 3H78Q109 3 109 34V78Q109 109 78 109H34Q3 109 3 78V34Q3 3 34 3Z"/>
-    <path class="letter" id="letter" d="M38 30V82 M39 31H56C73 31 83 41 83 56S73 81 56 81H39"/>
-   </svg>
-   <div class="reflection" id="reflection"></div>
-  </div>
-  <h1 class="wordmark" id="wordmark">DIEMON <span class="tv">TV</span></h1>
- </div>
-</main>
-<audio id="sonic" src="diemon-tv-sting.wav" data-start="0.15" data-duration="3.4" data-volume="0.92"></audio>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d17;color:#f5f7fb;font-family:Inter,Arial,sans-serif}
+#screen{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#14243a,#0b1321 55%,#070b13)}
+#screen:before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(#8eb6e515 1px,transparent 1px),linear-gradient(90deg,#8eb6e515 1px,transparent 1px);background-size:80px 80px}
+.scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:scale(1.035);will-change:transform,opacity}
+.kicker{font-size:20px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#89a6c9}
+.headline{font-size:104px;font-weight:800;letter-spacing:-.055em;line-height:.98;text-align:center;margin:24px 0 0}.accent{color:#69b7ff}
+.sub{font-size:28px;color:#aebbd0;letter-spacing:.04em;margin-top:28px;text-align:center}
+.orbit{position:absolute;width:520px;height:260px;border:2px solid #64b8ff66;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 45px #318cff20,inset 0 0 45px #318cff12}
+.orbit.two{width:370px;height:190px;transform:rotate(26deg);border-color:#6ce8ed55}
+.core{width:100px;height:100px;border-radius:32px;background:linear-gradient(145deg,#65dfff,#277cff);box-shadow:0 0 90px #2d8fff88;display:grid;place-items:center;font-size:52px;font-weight:800;color:#061324}
+.code-window{width:1160px;border:1px solid #7891b655;border-radius:28px;background:#0b1424ee;box-shadow:0 36px 100px #0008;overflow:hidden}
+.windowbar{height:72px;background:#1b2a40;display:flex;align-items:center;padding:0 30px;gap:13px;color:#aabbd2;font:18px monospace}
+.dot{width:13px;height:13px;border-radius:50%}.codebody{padding:52px 76px 48px;font:30px/1.8 monospace}
+.kw{color:#73b8ff}.fn{color:#71e1d2}.success{color:#8ee5b2}.codefoot{padding:0 76px 38px;color:#9eafc8;font-size:22px;letter-spacing:.12em}
+.research{position:absolute;inset:0;display:grid;place-items:center}
+.node{position:absolute;padding:20px 30px;border:1px solid #65d8df77;border-radius:16px;background:#10263aee;color:#eaf8ff;font-size:21px;letter-spacing:.12em;box-shadow:0 12px 40px #0005}
+.node.center{left:50%;top:50%;transform:translate(-50%,-50%);width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#2a79b8,#102a49);font-size:68px;border-color:#b6efff}
+.creative-card{width:1120px;height:620px;border-radius:34px;border:1px solid #90a8c866;background:linear-gradient(135deg,#14243a,#0c1422);box-shadow:0 40px 120px #0008;position:relative;overflow:hidden}
+.art-sun{position:absolute;width:220px;height:220px;border-radius:50%;background:linear-gradient(140deg,#ffe2a0,#ff8a70);left:48%;top:16%;box-shadow:0 0 100px #ffad7355}
+.art-shape{position:absolute;bottom:90px;width:280px;height:310px;border-radius:48% 48% 18px 18px;filter:drop-shadow(0 20px 35px #0005)}
+.art-shape.a{left:170px;background:linear-gradient(145deg,#60c8e7,#2668bc);transform:rotate(16deg)}
+.art-shape.b{left:440px;background:linear-gradient(145deg,#ffb18c,#d75b72);transform:rotate(-13deg);height:360px}
+.art-shape.c{left:720px;background:linear-gradient(145deg,#9c8af0,#4562b4);transform:rotate(10deg);height:270px}
+.final-mark{width:150px;height:150px;border:2px solid #d6f2ff99;border-radius:46px;display:grid;place-items:center;box-shadow:0 0 80px #4a9dff55,inset 0 0 35px #67bfff22;background:#12243a}
+.final-mark svg{width:90px;height:90px}.brand{font-size:112px;font-weight:800;letter-spacing:-.065em;margin-top:34px}.brand span{color:#72c7ff}
+.micro{font-size:19px;letter-spacing:.38em;color:#a9bad0;margin-top:18px}
+.corner{position:absolute;bottom:54px;left:72px;color:#7187a4;font:16px monospace;letter-spacing:.16em}.counter{position:absolute;bottom:54px;right:72px;color:#7187a4;font:16px monospace}
+.noise{position:absolute;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(0deg,transparent 0 4px,#ffffff08 5px)}
+</style></head>
+<body><main id="screen">
+<section class="scene" id="s1"><div class="orbit"></div><div class="orbit two"></div><div class="core">?</div><div style="position:absolute;top:690px;text-align:center"><div class="kicker">BEYOND THE PROMPT</div><h1 class="headline">Bir soru.<br><span class="accent">Sınırsız olasılık.</span></h1></div><div class="corner">01 / MERAK</div><div class="counter">00:00 — 00:05</div></section>
+<section class="scene" id="s2"><div><div class="code-window"><div class="windowbar"><i class="dot" style="background:#ff746c"></i><i class="dot" style="background:#ffc56e"></i><i class="dot" style="background:#70dfc3"></i><span style="margin-left:12px">workspace / solution.py</span></div><div class="codebody"><div><span class="kw">def</span> <span class="fn">build_idea</span>(prompt):</div><div>&nbsp;&nbsp;context = <span class="fn">understand</span>(prompt)</div><div>&nbsp;&nbsp;plan = <span class="fn">reason</span>(context)</div><div>&nbsp;&nbsp;result = <span class="fn">create</span>(plan)</div><div>&nbsp;&nbsp;<span class="kw">return</span> <span class="success">result ✓</span></div></div><div class="codefoot">IDEA → LOGIC → WORKING SOFTWARE</div></div><h2 class="headline" style="font-size:58px;margin-top:40px">Fikirden <span class="accent">çalışan koda.</span></h2></div><div class="corner">02 / BUILD</div><div class="counter">00:05 — 00:10</div></section>
+<section class="scene" id="s3"><div class="research"><div class="node" style="left:16%;top:22%">ARAŞTIR</div><div class="node" style="left:69%;top:20%">KARŞILAŞTIR</div><div class="node" style="left:12%;top:67%">DOĞRULA</div><div class="node" style="left:72%;top:68%">ÖZETLE</div><div class="node" style="left:42%;top:12%">BAĞLAM</div><div class="node center">◎</div><svg viewBox="0 0 1920 1080" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><g stroke="#65d8df66" stroke-width="2" fill="none"><path d="M360 300L960 540L1450 280M300 760L960 540L1500 770M960 190L960 540"/></g></svg></div><div style="position:absolute;bottom:160px;text-align:center"><div class="kicker">DISCOVER • CONNECT • UNDERSTAND</div><h2 class="headline" style="font-size:72px">Bilgiyi <span class="accent">anlama</span> dönüştür.</h2></div><div class="corner">03 / DISCOVER</div><div class="counter">00:10 — 00:15</div></section>
+<section class="scene" id="s4"><div><div class="creative-card"><div class="art-sun"></div><div class="art-shape a"></div><div class="art-shape b"></div><div class="art-shape c"></div></div><h2 class="headline" style="font-size:70px;margin-top:38px">Hayal et. <span class="accent">Görsele dönüştür.</span></h2></div><div class="corner">04 / CREATE</div><div class="counter">00:15 — 00:20</div></section>
+<section class="scene" id="s5"><div style="display:flex;align-items:center;flex-direction:column"><div class="final-mark"><svg viewBox="0 0 100 100" fill="none" stroke="#e9f8ff" stroke-width="7" stroke-linecap="round"><path d="M50 7C74 7 91 24 91 49S74 91 50 91 9 74 9 50 26 7 50 7Z"/><path d="M31 27L68 72M69 27L32 72"/></svg></div><div class="brand">Chat<span>GPT</span></div><div class="micro">DÜŞÜN • ÜRET • KEŞFET</div></div><div class="corner">05 / BEYOND THE PROMPT</div><div class="counter">00:20 — 00:25</div></section>
+<div class="noise"></div></main>
+<audio id="score" src="chatgpt-intro-score.wav" data-start="0" data-duration="25" data-volume="0.92"></audio>
 <script>
 const tl=gm.timeline('#screen');
-// Draw the small rounded tile, then draw the D — the clean Xiaomi-like opening.
-tl.fromTo('#tile-outline',{strokeDashoffset:420,opacity:0},{strokeDashoffset:0,opacity:1,duration:1.12,ease:'power2.inOut'},.42)
-.to('#tile-fill',{opacity:1,duration:.28,ease:'sine.out'},1.35)
-.fromTo('#letter',{strokeDashoffset:205,opacity:0},{strokeDashoffset:0,opacity:1,duration:.78,ease:'power2.inOut'},1.52)
-.fromTo('#icon',{scale:.96,filter:'drop-shadow(0 0 0px #8dbbff00)'},{scale:1,filter:'drop-shadow(0 0 14px #8dbbff30)',duration:.48,ease:'sine.out'},2.2)
-// A ring of blue light points blooms from behind the logo and begins a smooth, continuous orbit.
-.fromTo('#orbits',{opacity:0,scale:.55,rotate:-42},{opacity:1,scale:1,rotate:0,duration:.88,ease:'expo.out'},2.34)
-.fromTo('#orbit-glow',{opacity:0,scale:.55},{opacity:1,scale:1,duration:1.15,ease:'sine.out'},2.42)
-.to('#outer-dots',{rotate:720,duration:3.75,ease:'linear'},2.58)
-.to('#inner-dots',{rotate:-540,duration:3.75,ease:'linear'},2.58)
-.to('#orbits',{rotate:360,duration:3.75,ease:'linear'},2.58)
-.fromTo('#wordmark',{opacity:0,y:9,filter:'blur(4px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.72,ease:'expo.out'},3.12)
-.fromTo('#reflection',{left:'-55%',opacity:0},{left:'125%',opacity:1,duration:.8,ease:'sine.inOut'},3.55)
-.to('#reflection',{opacity:0,duration:.16,ease:'sine.out'},4.35)
-// Keep the orbit moving through the final brand hold; fade out cleanly at the end.
-.to('#orbit-glow',{opacity:.58,scale:1.04,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:1},4.35)
-.to('#icon',{scale:1.018,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:1},4.35)
-.to('#wordmark',{opacity:0,duration:.32,ease:'sine.in'},7.02)
-.to('#orbits',{opacity:0,duration:.32,ease:'sine.in'},7.02)
-.to('#icon',{opacity:0,duration:.32,ease:'sine.in'},7.02)
-.to('#orbit-glow',{opacity:0,duration:.32,ease:'sine.in'},7.02);
-</script>
-</body>
-</html>
+const show=(id,t,d=.55)=>tl.fromTo(id,{opacity:0,scale:1.045,y:24,filter:'blur(8px)'},{opacity:1,scale:1,y:0,filter:'blur(0px)',duration:d,ease:'expo.out'},t);
+const hide=(id,t,d=.38)=>tl.to(id,{opacity:0,scale:.97,y:-18,filter:'blur(5px)',duration:d,ease:'power2.in'},t);
+show('#s1',.05,.75);hide('#s1',4.62,.32);show('#s2',4.92,.58);hide('#s2',10.65,.3);show('#s3',10.95,.58);hide('#s3',16.62,.3);show('#s4',16.92,.58);hide('#s4',20.72,.32);show('#s5',21.02,.85);
+tl.fromTo('#s1 .core',{scale:.65,opacity:.4},{scale:1.08,opacity:1,duration:1.2,ease:'elastic.out(1,.55)',yoyo:true,repeat:1},.3);
+tl.to('#s1 .orbit',{rotate:22,scale:1.12,duration:4.2,ease:'sine.inOut'},.1);tl.to('#s1 .orbit.two',{rotate:-18,scale:.92,duration:4.2,ease:'sine.inOut'},.1);
+tl.fromTo('#s2 .code-window',{x:-80,opacity:0},{x:0,opacity:1,duration:.7,ease:'expo.out'},5.12);
+tl.fromTo('#s3 .node',{scale:.65,opacity:0},{scale:1,opacity:1,duration:.55,stagger:.12,ease:'back.out(1.5)'},11.25);
+tl.fromTo('#s4 .art-sun',{scale:.2,opacity:0},{scale:1,opacity:1,duration:1.1,ease:'expo.out'},17.1);
+tl.fromTo('#s4 .art-shape',{y:260,opacity:0,rotate:0},{y:0,opacity:1,duration:.85,stagger:.16,ease:'expo.out'},17.45);
+tl.fromTo('#s5 .final-mark',{scale:.55,rotate:-18,opacity:0},{scale:1,rotate:0,opacity:1,duration:1.05,ease:'back.out(1.35)'},21.18);
+tl.fromTo('#s5 .brand',{y:34,opacity:0,filter:'blur(8px)'},{y:0,opacity:1,filter:'blur(0px)',duration:.75,ease:'expo.out'},21.85);
+tl.fromTo('#s5 .micro',{opacity:0,letterSpacing:'.7em'},{opacity:1,letterSpacing:'.38em',duration:.8,ease:'expo.out'},22.35);
+</script></body></html>

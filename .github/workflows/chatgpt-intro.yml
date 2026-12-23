@@ -1,0 +1,82 @@
+name: Render ChatGPT Intro
+on:
+  push:
+    branches: [main]
+    paths:
+      - "video/**"
+      - ".github/workflows/chatgpt-intro.yml"
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: "Render quality"
+        required: true
+        default: "high"
+        type: choice
+        options: [draft, standard, high]
+      fps:
+        description: "Output frame rate"
+        required: true
+        default: "30"
+        type: choice
+        options: ["24", "25", "30", "60"]
+permissions:
+  contents: read
+concurrency:
+  group: chatgpt-intro-render-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    name: Render ChatGPT 25-second intro
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out the clean intro project
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate original scene-changing score
+        run: python video/generate_score.py
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+          ffmpeg -version | head -n 1
+      - name: Install Givemotion
+        run: |
+          npm install --no-save givemotion@0.1.9
+          npx givemotion install
+          npx givemotion doctor
+      - name: Validate composition
+        env:
+          GIVEMOTION_NO_SANDBOX: "1"
+        run: npx givemotion check video/video.html
+      - name: Create frame review snapshot
+        env:
+          GIVEMOTION_NO_SANDBOX: "1"
+        run: npx givemotion snapshot video/video.html
+      - name: Render MP4 with original music
+        env:
+          QUALITY: ${{ inputs.quality || 'high' }}
+          FPS: ${{ inputs.fps || '30' }}
+          GIVEMOTION_NO_SANDBOX: "1"
+        run: |
+          mkdir -p out
+          npx givemotion render video/video.html -o out/chatgpt-beyond-the-prompt.mp4 --quality "$QUALITY" --fps "$FPS" --progress json
+          test -s out/chatgpt-beyond-the-prompt.mp4
+      - name: Upload MP4 and review files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chatgpt-beyond-the-prompt
+          path: |
+            out/chatgpt-beyond-the-prompt.mp4
+            snapshots/**
+            review/**
+          if-no-files-found: warn
+          retention-days: 7

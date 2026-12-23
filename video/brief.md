@@ -1,15 +1,10 @@
-# DIEMON TV — Drawn premium boot
+# BEYOND THE PROMPT — ChatGPT
+25-second opening film for a YouTube video examining ChatGPT.
 
-## Chosen design
-- Pure black background.
-- Small white rounded-square tile, centered, containing a custom original D monogram.
-- The rounded square is drawn as a continuous line; its white fill resolves; then the dark D is drawn inside.
-- DIEMON TV appears underneath in small, precise typography.
-- A single soft reflection passes over the finished mark; a restrained cool-white halo gently settles.
-- No orbit, dots, oversized logo, portals, stars, loud lens flares or additional text.
-
-## Audio
-A new original premium electronic startup sting: soft reverse-air lift, deep but controlled low-end arrival, clear glassy two-note signature and a polished short tail. It is synchronized to the mark draw and mixed into the MP4.
-
-## Output
-1920×1080, 60 fps, 5.8 seconds, high-quality MP4 with audio.
+- 00–05: question becomes a signal; cinematic ambient score.
+- 05–10: coding workspace; electronic breakbeat.
+- 10–15: research and reasoning network; glitch arpeggio.
+- 15–20: abstract creative canvas; uplifting synthwave.
+- 20–25: ChatGPT title reveal; cinematic chord resolve.
+- 1920×1080, 30 fps, 25 seconds, MP4 with original stereo soundtrack.
+- No voiceover. High-contrast typography, clean transitions, restrained cobalt/cyan/coral accents.
